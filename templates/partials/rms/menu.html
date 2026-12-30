@@ -1,0 +1,16 @@
+{% for item in config.extra.menu %}
+{% if item.submenu %}
+<details class="-pos:relative">
+  <summary>{{ item.name }}</summary>
+  <div class="c--siteNav_submenu -bgc:base -bdrs:40 l--stack -g:15 -p:20">
+    {% for child in item.submenu %}
+    <a href="{{ get_url(path=child.url | replace(from='$BASE_URL/', to='')) }}">{{ child.name }}</a>
+    {% endfor %}
+  </div>
+</details>
+{% else %}
+{% set path = item.url | replace(from='$BASE_URL', to='') %}
+<a href="{{ get_url(path=path) }}" {% if current_path == path ~ '/' %}aria-current="page"{% endif %}>{{ item.name }}</a>
+{% endif %}
+{% endfor %}
+{% include "injects/header_nav.html" %}

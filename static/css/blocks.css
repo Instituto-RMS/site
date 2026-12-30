@@ -1,0 +1,22 @@
+@layer lism-block {
+  .b--btn {
+    display: inline-block;
+    padding: var(--s15) var(--s25);
+    border: 1px solid var(--divider);
+    border-radius: var(--bdrs--btn);
+    background: var(--base);
+    color: var(--text);
+    font: var(--label);
+  }
+
+  .b--btn--primary {
+    --hov-bgc: var(--text);
+    background: var(--link);
+    border-color: transparent;
+    color: var(--base);
+  }
+}
+
+@layer lism-custom {
+  .b--btn--primary:focus-visible { outline-color: var(--link); }
+}

@@ -1,55 +1,34 @@
-{% extends "index.html" %}
-{% block main %}
-{% if paginator %}
-  {% set projects = paginator.pages %}
-{% else %}
-  {% set projects = section.pages %}
-{% endif %}
+{% extends "base.html" %}
+{% block content %}
+<header class="is--wrapper -contentSize:s -py:50 -bd-b">
+  <div class="has--gutter l--stack -g:15 -ta:center">
+    <h1>{{ section.title }}</h1>
+    {{ section.content | safe }}
+  </div>
+</header>
 
-<section class="relative left-1/2 -mt-24 mb-16 w-screen -translate-x-1/2 overflow-hidden bg-brand-black px-4 pt-32 pb-20 text-center text-white sm:px-6 lg:-mt-32 lg:pt-40 lg:pb-24">
-  <div class="rule-brand absolute inset-x-0 bottom-0" aria-hidden="true"></div>
-  <h1 class="mx-auto mb-4 max-w-4xl font-display text-4xl leading-display font-extrabold tracking-tight text-brand-white lg:text-6xl">{{ section.title }}</h1>
-  {% if section.content %}
-  <p class="mx-auto max-w-2xl text-concrete/90">{{ section.content | safe }}</p>
+<div id="catalogo" class="is--wrapper -contentSize:m -py:50">
+  {% if section.pages %}
+  <div class="has--gutter l--autoColumns -g:30">
+    {% for project in section.pages %}
+    {% include "partials/rms/project_card.html" %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="has--gutter">Nenhum projeto cadastrado no momento. Volte em breve!</p>
   {% endif %}
-</section>
+</div>
 
-<section class="mb-16">
-{#
-  <div class="mb-8 flex items-end justify-between">
-    <h2 class="text-2xl font-extrabold tracking-tight">Todos os projetos</h2>
-    <!--Descomentar quanto tiver projetos o suficiente pra ficar legal-->
-    <span class="hidden font-mono text-xs text-steel/70 uppercase tracking-widest sm:block dark:text-concrete/60">{{ projects | length }} projeto{% if projects | length != 1 %}s{% endif %}</span>
-  </div>
-#}
-
-  <div class="not-prose">
-    {% if projects | length == 0 %}
-    <p class="opacity-70">Nenhum projeto cadastrado no momento. Volte em breve!</p>
-    {% else %}
-    <div class="grid gap-4 sm:grid-cols-2">
-      {% for project in projects %}
-      <div class="{% if loop.index0 % 3 == 0 %}stat-card-green{% elif loop.index0 % 3 == 1 %}stat-card-cyan{% else %}stat-card-orange{% endif %} flex flex-col p-6">
-        <h2 class="mt-0 mb-2 text-xl font-bold">
-          <a class="no-underline transition-colors hover:text-pcb dark:hover:text-pcb-sage" href="{{ project.permalink }}">{{ project.title }}</a>
-        </h2>
-        <p class="mb-4 grow opacity-80">{{ project.description | default(value=project.summary) | safe }}</p>
-        {% if project.extra.tags %}
-        <div class="mb-4 flex flex-wrap gap-2">
-          {% for tag in project.extra.tags %}
-          <span class="tag-chip">#{{ tag }}</span>
-          {% endfor %}
-        </div>
-        {% endif %}
-        <a
-          class="card-link self-start"
-          href="{{ project.permalink }}"
-          >Saiba mais</a
-        >
-      </div>
-      {% endfor %}
+<section class="is--wrapper -contentSize:s -bgc:base-2 -bd-t -py:50" id="propor">
+  <div class="has--gutter l--stack -g:30 -ta:center">
+    <div class="l--stack -g:15">
+      <h2>{{ section.extra.invite_title }}</h2>
+      <p>{{ section.extra.invite_text }}</p>
     </div>
-    {% endif %}
+    <div class="l--cluster -g:15 -jc:center">
+      <a class="b--btn -bdrs:99 -px:30 b--btn--primary -hov:-bgc" href="mailto:{{ config.extra.contact.email }}?subject=Propor%20projeto%20no%20RMS">Propor um projeto</a>
+      <a class="b--btn -bdrs:99 -px:30 -hov:-c -hov:-bdc" href="{{ get_url(path='') }}">Voltar para a Home</a>
+    </div>
   </div>
 </section>
-{% endblock main %}
+{% endblock content %}

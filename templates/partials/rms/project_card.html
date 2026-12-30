@@ -1,0 +1,16 @@
+<article class="c--projectCard -ov:hidden -bdrs:40 -bd -hov:-bdc l--stack -jc:between">
+  <div class="l--stack -g:10 -p:30">
+    <h2>{{ project.title }}</h2>
+    {% if project.description %}
+    <p>{{ project.description }}</p>
+    {% elif project.summary %}
+    {{ project.summary | safe }}
+    {% endif %}
+  </div>
+  <a class="c--projectCard_action -py:15 -px:30 -c:base l--cluster -jc:between -hov:-bgc" href="{{ project.permalink }}" aria-label="Ver detalhes de {{ project.title }}">
+    Ver detalhes
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <path d="M3 10h14m-7-7 7 7-7 7" />
+    </svg>
+  </a>
+</article>

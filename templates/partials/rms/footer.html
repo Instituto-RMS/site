@@ -1,0 +1,23 @@
+{% set contact = config.extra.contact %}
+<footer class="c--siteFooter is--wrapper -py:40 -contentSize:l -bgc:text -c:base">
+  <div class="has--gutter l--cluster -jc:between -g:35">
+    <div class="l--stack -g:15">
+      <a class="c--siteBrand -c:base" href="{{ get_url(path='') }}" aria-label="Rio Maker Space — Início">
+        {% include "partials/rms/logo.html" %}
+      </a>
+      <p>Onde curiosidade vira criação.</p>
+    </div>
+    <div class="l--stack -g:10">
+      <nav class="l--cluster -g:20" aria-label="Contato e redes sociais">
+        <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+        <div class="l--cluster -g:20">
+          <a href="{{ contact.instagram_url }}">Instagram</a>
+          <a href="{{ contact.linkedin_url }}">LinkedIn</a>
+          <a href="{{ contact.github_url }}">GitHub</a>
+        </div>
+      </nav>
+      <p class="-ta:right">© {{ config.extra.footer.since }} – {{ now() | date(format="%Y") }} {{ config.title }}</p>
+    </div>
+    {% include "injects/footer.html" %}
+  </div>
+</footer>

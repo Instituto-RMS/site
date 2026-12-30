@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ lang }}">
+  {% set rms_layout = true %}
+  {% include "partials/head.html" %}
+  <body class="-lh:m">
+    <a class="c--skipLink -pos:fixed -p:15 -bgc:base" href="#conteudo">Pular para o conteúdo</a>
+    {% include "partials/rms/header.html" %}
+    {% include "injects/body_start.html" %}
+    <main id="conteudo">
+      {% block content %}{% endblock content %}
+    </main>
+    {% include "partials/rms/footer.html" %}
+    {% include "injects/body_end.html" %}
+  </body>
+</html>

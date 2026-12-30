@@ -2,6 +2,43 @@
 
 Guidance for AI agents (and humans) working on this repository.
 
+## Rebrand branch — Lism CSS
+
+The Projects listing uses Zola, Tera and Lism CSS 1.1.0 from jsDelivr. Start with
+`content/projects/_index.md`, `templates/projects.html`, `templates/base.html` and
+`templates/partials/rms/`. The Kita and Tailwind notes below apply to legacy routes,
+including project details. Keep Tailwind out of Lism pages.
+
+- Load native CSS directly through `templates/partials/head.html`. Use
+  `static/css/theme.css` for RMS tokens and global defaults, `blocks.css` for basic
+  components and `site.css` for shared regions. Only add a page stylesheet for
+  remaining page-specific rules. Select it through the section's `extra.stylesheet`
+  with a path relative to `static/`.
+- Prefer Lism primitives (`l--stack`, `l--cluster`, `l--columns`), traits and property
+  classes. `is--wrapper` sets the width of its direct children. Put `has--gutter`
+  on the inner container to keep the gutter inside that width.
+- Check the pinned CDN stylesheet before writing CSS. Prefer an existing property
+  class for a single declaration (for example, `-ta:right` for the credits). Skip
+  custom classes that repeat a semantic element, an ID or a built-in utility.
+  Keep shared typography in the theme and override only the exceptions.
+- Prefer intrinsic layouts (`l--autoColumns` for projects, `l--cluster` for footer
+  links). Small deviations from Stitch are fine when they simplify the design.
+  Lism 1.1.0 responsive classes use an `is--container` ancestor at 480, 800 and
+  1120 CSS pixels. Use viewport queries when the behavior depends on the screen,
+  as with the navigation menu. Verify both sides of each change in layout.
+- Reserve `b--` and `@layer lism-block` for small, reusable components whose base
+  appearance comes from one class, such as `b--btn`. Use `c--` for regions and
+  page-specific components. Put custom states, descendant rules and responsive
+  exceptions in `@layer lism-custom`.
+- Use camelCase, one underscore for referenced elements (`c--projectCard_action`)
+  and two hyphens for variants (`b--btn--primary`). Use HTML or ARIA for state.
+- Use tokens according to their purpose. Check Lism's scale before adding a value.
+  Keep brand values traceable to `docs/rebrand/stitch/tailwind.config.js` or the
+  exported screens. Document exceptions. Avoid aliases that merely duplicate a token.
+- Run `zola build` and `zola check --skip-external-links` for Lism changes. No Bun or
+  CSS compilation is needed. Check layout and keyboard navigation around the grid transition and
+  the 30rem, 48rem and 64rem breakpoints. Keep the legacy build for changes to Tailwind pages.
+
 ## What this project is
 
 This repo started as **[Kita](https://github.com/st1020/kita)**, a Zola static-site

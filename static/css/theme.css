@@ -1,0 +1,41 @@
+/* Lism 1.1.0 — valores do tema em docs/rebrand/stitch/tailwind.config.js */
+@layer lism-custom {
+  :root {
+    --base: #fff;
+    --base-2: #eff1f3;
+    --text: #25282a;
+    --text-2: #444749;
+    --divider: #c5c7c9;
+    --brand: #009946;
+    --link: #006d30;
+    --ff--base: "Poppins", sans-serif;
+    --ff--accent: "Orbitron", sans-serif;
+    --bdrs--btn: 0.5rem;
+    --link-td: none;
+    --body-sm: 0.875rem/1.25rem var(--ff--base);
+    --label: 600 var(--body-sm);
+    --display-tracking: -0.01em;
+    --display: 700 3.25rem/3.75rem var(--ff--accent);
+    --headline: 700 2.25rem/2.75rem var(--ff--accent);
+    --title: 600 1.25rem/1.75rem var(--ff--accent);
+    --header-height: 5rem;
+    /* Larguras do Stitch, incluindo as margens internas de has--gutter. */
+    --sz--s: 48rem;
+    --sz--m: 64rem;
+    --sz--l: 80rem;
+    scroll-padding-top: calc(var(--header-height) + var(--s10));
+  }
+
+  :is(h1, h2) { text-wrap: balance; }
+  h1 { font: var(--display); letter-spacing: var(--display-tracking); }
+  h2 { font: var(--headline); }
+  main p { color: var(--text-2); text-wrap: pretty; }
+  :focus-visible { outline: solid currentColor; outline-offset: var(--s5); }
+
+  @media (width < 48rem) {
+    :root {
+      --display: 700 2rem/2.375rem var(--ff--accent);
+      --headline: 700 1.625rem/2rem var(--ff--accent);
+    }
+  }
+}

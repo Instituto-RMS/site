@@ -3,6 +3,27 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
+  {% if rms_layout is defined %}
+  <title>{{ section.title }} - {{ config.title }}</title>
+  <meta name="theme-color" content="#006d30" />
+  <meta name="description" content="{{ section.description }}" />
+  <meta name="author" content="{{ config.author }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{ section.title }}" />
+  <meta property="og:site_name" content="{{ config.title }}" />
+  <meta property="og:description" content="{{ section.description }}" />
+  <meta property="og:url" content="{{ section.permalink }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&amp;family=Poppins:wght@400;600&amp;display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lism-css@1.1.0/dist/css/main.css" />
+  <link rel="stylesheet" href="{{ get_url(path='css/theme.css') }}" />
+  <link rel="stylesheet" href="{{ get_url(path='css/blocks.css') }}" />
+  <link rel="stylesheet" href="{{ get_url(path='css/site.css') }}" />
+  {% if section.extra.stylesheet %}
+  <link rel="stylesheet" href="{{ get_url(path=section.extra.stylesheet) }}" />
+  {% endif %}
+  {% else %}
   <!-- Title -->
   <title>{{ page.title ~ " - " ~ config.title if page?.title else config.title }}</title>
 
@@ -78,6 +99,8 @@
     }
   </style>
 
+  {% endif %}
+
   <!-- Markdown Highlighting -->
   {% if config.markdown and config.markdown.highlighting and config.markdown.highlighting.style ==
   "class" %}
@@ -110,8 +133,11 @@
   <!---->
   {% endif %}
 
+  {% if rms_layout is undefined %}
   <!-- Dark Icon -->
   <link rel="preload" as="image" href="{{ get_url(path=`icons/theme.svg`) }}" />
+
+  {% endif %}
 
   <!-- Math -->
   {% if page?.extra?.math | default(value=config.extra.math) %}
@@ -156,7 +182,7 @@
   {% endif %}
 
   <!-- Canonical -->
-  <link rel="canonical" href="{{ page?.permalink | default(value=get_url(path=``)) }}" />
+  <link rel="canonical" href="{{ section.permalink if rms_layout is defined else page?.permalink | default(value=get_url(path=``)) }}" />
 
   <!-- Head inject -->
   {% include "injects/head.html" %}

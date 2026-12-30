@@ -5,6 +5,18 @@ do Kita e dar a cada página controle sobre a largura do conteúdo. A escolha en
 e Tailwind v4 fica aberta até comparar a página completa de Projetos nas duas opções.
 Os oito projetos do desenho já existem no site.
 
+## Prova de conceito disponível em `/projects/`
+
+A listagem usa `templates/base.html`, parciais em `templates/partials/rms/` e CSS nativo
+em `static/css/`. O tema, os blocos e as regiões do site ficam em `theme.css`, `blocks.css` e
+`site.css`. A seção carrega `pages/projects.css` pelo campo `extra.stylesheet` de seu índice. O navegador carrega Lism 1.1.0 do jsDelivr e as fontes do Google.
+A página segue a paleta clara do Stitch. Os detalhes dos projetos mantêm o tema anterior.
+
+Para desenvolver essa página, basta `zola serve`. Para gerar o site, basta `zola build`.
+O CSS legado já está versionado em `static/main.css`. O script `scripts/build.sh` e a CI
+ainda executam o Tailwind para as páginas antigas. A comparação do redesign completo
+com uma segunda versão em Tailwind segue em aberto.
+
 ## Referências do Stitch
 
 Projeto **Rio Makerspace Rebrand Redesign** · `15701146040548343832` · 29/12/2026.
@@ -31,10 +43,9 @@ npx @google/stitch batch-get file \
 
 ## Estrutura proposta
 
-Hoje todas as páginas estendem `index.html`. Ele aplica `prose`, `max-w-3xl` e espaço para
-sumário ao próprio `main`. Isso obriga a Home e Projetos a sair da coluna com `w-screen`,
-translação e margens negativas. Separar o documento da coluna de leitura elimina esses
-ajustes e mantém o Markdown legível.
+A listagem de Projetos estende `base.html`, com seções de largura livre. As demais
+páginas continuam em `index.html`, que aplica `prose`, `max-w-3xl` e espaço para o
+sumário ao próprio `main`. Durante a migração, cada rota usa uma dessas duas bases.
 
 ```text
 templates/
@@ -48,7 +59,9 @@ templates/
   partials/
     head.html, header.html, footer.html
     side_toc.html           sumário gerado de page.toc
-    project_card.html       recebe project dentro do loop
+    rms/
+      header.html, menu.html, logo.html, footer.html
+      project_card.html     recebe project dentro do loop
     home/
       pillars.html          três cartões com foto
       activities.html       projetos e eventos
@@ -56,25 +69,22 @@ templates/
   _components/              componentes usados no Markdown
   injects/                  integrações existentes, inclusive métricas
 static/
-  app.css                   entrada dos estilos
+  app.css                   entrada do Tailwind legado
   css/
-    tokens.css              cores, tipografia e espaçamentos da marca
-    layout.css              larguras, respiros e grade editorial
-    components.css          botões, cartões e navegação
-    prose.css               conteúdo renderizado pelo Zola
+    theme.css               tokens RMS, larguras e estilos globais
+    blocks.css              componentes básicos reutilizáveis (b--)
+    site.css                navegação e regiões compartilhadas (c--)
+    pages/projects.css      regras exclusivas do catálogo
   main.css                  saída atual de bun run build
   images/                   fotos e ilustração usadas pelo site
 ```
 
-1. Mover o documento para `base.html` com um único `<main id="conteudo">` e um bloco
-   `content`. Manter a ordem dos injects, os metadados, o idioma e o link para pular a navegação
-   como parte da nova base. Manter cabeçalho e rodapé em seus parciais.
-2. Fazer `index.html` estender `base.html` e, dentro de `content`, manter a estrutura atual
-   com o bloco `main` para os filhos antigos. Assim detalhes, eventos, equipe, taxonomias e
-   404 continuam funcionando enquanto a migração avança.
-3. Fazer `projects.html`, `home.html` e `pages.html` estenderem `base.html` diretamente
-   e preencherem `content`. Aplicar `prose` só ao corpo Markdown. Reusar `pages.html`
-   para as páginas institucionais sem sumário, verificando também história e missão.
+1. Manter o documento em `base.html`, com um único `<main id="conteudo">`, o bloco
+   `content`, metadados, idioma, injects e link de salto.
+2. Preservar `index.html` enquanto os detalhes, eventos, equipe, taxonomias e 404
+   dependerem do CSS do Kita.
+3. Migrar `home.html` e `pages.html` para a nova base depois de adaptar os metadados
+   para páginas e seções, os destinos de participação e os estilos de Markdown.
 4. Manter a abertura e os trechos curtos no template da página. Extrair parciais quando
    houver repetição ou um conjunto de dados próprio. Preservar os componentes de conteúdo
    como `foto_responsiva`, `columns` e `gallery`. Revisar os arquivos herdados do Kita
@@ -86,8 +96,9 @@ static/
 
 - Abertura centralizada de até 768 px com `section.title` e `section.content | safe`.
   Usar um contêiner para a descrição, pois o Zola já gera o parágrafo.
-- Catálogo de até 1024 px, margens internas de 24 px, intervalo de 24 px e duas colunas
-  a partir de 768 px. Iterar `section.pages` na ordem de `weight`. Manter o estado vazio.
+- Catálogo de até 1024 px com margens internas e intervalo de 24 px. A grade usa
+  `l--autoColumns` com mínimo nativo de 20rem por cartão. Com a raiz em 16 px, duas
+  colunas cabem a partir de 712 px. Iterar `section.pages` na ordem de `weight`. Manter o estado vazio.
   Se entrar paginação, usar `paginator.pages` com navegação entre páginas.
 - Cartão branco com borda, raio de 16 px, título, descrição e faixa verde no rodapé.
   Usar `project.permalink` nos oito links “Ver detalhes” e incluir o título no nome
@@ -178,9 +189,9 @@ fonte de sistema. A tabela mostra o número de colunas. Nenhum caso teve rolagem
 | Lism [AutoColumns](https://lism-css.com/en/docs/primitives/l--autoColumns/) com mínimo padrão de 20rem | 1 | 2 | 2 | 2 | 2 | 2 |
 | Lism [Columns](https://lism-css.com/en/docs/primitives/l--columns/) com `--cols: 1` abaixo de 768 px | 1 | 1 | 1 | 2 | 2 | 2 |
 
-Com 768 px, cada cartão mede 348 px. O Lism automático também pode reproduzir a virada
-com `--cols: 348px`, mas passa a depender das margens e do intervalo. A medição cobre
-a geometria da grade. Fontes finais, navegação e fidelidade visual exigem outra revisão.
+A listagem atual usa AutoColumns com o mínimo nativo. Isso elimina a regra específica
+de 768 px do protótipo. O rodapé também se adapta ao espaço disponível com `l--cluster`.
+O e-mail e as redes sociais podem ocupar linhas distintas sem outra regra responsiva.
 
 **Escolha em aberto** · As duas opções reproduzem a grade. Ajustar colunas, espaçamento
 e pontos de quebra à mão faz parte da implementação em ambas.
@@ -215,7 +226,7 @@ carrega só o CSS da sua opção e os estilos próprios do RMS.
 5. **Demais rotas** · Migrar detalhes, eventos, equipe e 404. Remover a ponte do Kita
    quando nenhuma página depender dela e revisar as instruções de manutenção.
 
-A cada etapa, rodar `bun run build` e `zola build`. Comparar com as referências a 360,
+Rodar `zola build` a cada etapa. Ao alterar o tema legado, executar também `bun run build` antes do Zola. Comparar com as referências a 360,
 768, 1024 e 1440 px, inclusive com teclado e zoom a 200%. Verificar `/events/`,
 `/sobre/equipe/`, um detalhe de cada seção e 404. O build inicial gera 20 páginas e
 3 seções. A publicação fica fora deste plano.
