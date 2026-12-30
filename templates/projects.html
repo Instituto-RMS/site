@@ -10,8 +10,10 @@
 <div id="catalogo" class="is--wrapper -contentSize:m -py:50">
   {% if section.pages %}
   <div class="has--gutter l--autoColumns -g:30">
-    {% for project in section.pages %}
-    {% include "partials/rms/project_card.html" %}
+    {% set show_event_date = false %}
+    {% set catalog_action = "Ver detalhes" %}
+    {% for catalog_item in section.pages %}
+    {% include "partials/rms/catalog_card.html" %}
     {% endfor %}
   </div>
   {% else %}
@@ -19,7 +21,7 @@
   {% endif %}
 </div>
 
-<section class="is--wrapper -contentSize:s -bgc:base-2 -bd-t -py:50" id="propor">
+<section class="is--wrapper -contentSize:s -bgc:base-2 -bd-t -py:50">
   <div class="has--gutter l--stack -g:30 -ta:center">
     <div class="l--stack -g:15">
       <h2>{{ section.extra.invite_title }}</h2>

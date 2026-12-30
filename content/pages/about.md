@@ -1,9 +1,12 @@
 +++
 title = "Sobre"
 path = "about"
+template = "institutional.html"
+description = "Conheça a história, as iniciativas e a comunidade do Rio Maker Space."
 
 [extra]
 side_toc = true
+stylesheet = "css/pages/institutional.css"
 +++
 
 ## Quem somos

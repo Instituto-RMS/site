@@ -1,0 +1,17 @@
+<nav class="c--pageToc l--stack -g:15 -bd-s -ps:20 -py:5 -ov-y:auto" aria-label="Sumário da página">
+  <p class="-fw:600">Sumário</p>
+  <ul role="list" class="l--stack -g:10">
+    {% for heading in page.toc %}
+    <li>
+      <a class="-hov:underline" href="#{{ heading.id }}">{{ heading.title }}</a>
+      {% if heading.children %}
+      <ul role="list" class="l--stack -g:5 -mbs:5 -ps:15 -bd-s">
+        {% for child in heading.children %}
+        <li><a class="-hov:underline" href="#{{ child.id }}">{{ child.title }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</nav>

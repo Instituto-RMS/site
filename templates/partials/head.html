@@ -4,15 +4,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
   {% if rms_layout is defined %}
-  <title>{{ section.title }} - {{ config.title }}</title>
+  {% set rms_title = page?.title | default(value=section?.title) | default(value=config.title) %}
+  {% set rms_description = page?.description | default(value=section?.description) | default(value=config.description) %}
+  {% set rms_url = page?.permalink | default(value=section?.permalink) | default(value=get_url(path="")) %}
+  {% if paginator and paginator.current_index > 1 %}
+  {% set rms_url = current_url %}
+  {% endif %}
+  {% set rms_stylesheet = page?.extra?.stylesheet | default(value=section?.extra?.stylesheet) %}
+  <title>{{ rms_title }} - {{ config.title }}</title>
   <meta name="theme-color" content="#006d30" />
-  <meta name="description" content="{{ section.description }}" />
+  <meta name="description" content="{{ rms_description }}" />
   <meta name="author" content="{{ config.author }}" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="{{ section.title }}" />
+  <meta property="og:title" content="{{ rms_title }}" />
   <meta property="og:site_name" content="{{ config.title }}" />
-  <meta property="og:description" content="{{ section.description }}" />
-  <meta property="og:url" content="{{ section.permalink }}" />
+  <meta property="og:description" content="{{ rms_description }}" />
+  <meta property="og:url" content="{{ rms_url }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&amp;family=Poppins:wght@400;600&amp;display=swap" />
@@ -20,8 +27,8 @@
   <link rel="stylesheet" href="{{ get_url(path='css/theme.css') }}" />
   <link rel="stylesheet" href="{{ get_url(path='css/blocks.css') }}" />
   <link rel="stylesheet" href="{{ get_url(path='css/site.css') }}" />
-  {% if section.extra.stylesheet %}
-  <link rel="stylesheet" href="{{ get_url(path=section.extra.stylesheet) }}" />
+  {% if rms_stylesheet %}
+  <link rel="stylesheet" href="{{ get_url(path=rms_stylesheet) }}" />
   {% endif %}
   {% else %}
   <!-- Title -->
@@ -182,7 +189,7 @@
   {% endif %}
 
   <!-- Canonical -->
-  <link rel="canonical" href="{{ section.permalink if rms_layout is defined else page?.permalink | default(value=get_url(path=``)) }}" />
+  <link rel="canonical" href="{{ rms_url if rms_layout is defined else page?.permalink | default(value=get_url(path=``)) }}" />
 
   <!-- Head inject -->
   {% include "injects/head.html" %}

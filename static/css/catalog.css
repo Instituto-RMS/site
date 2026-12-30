@@ -1,0 +1,11 @@
+@layer lism-custom {
+  .c--catalogCard { --hov-bdc: var(--link); }
+  .c--catalogCard h2 { font: var(--title); }
+  .c--catalogCard:focus-within { --divider: var(--link); }
+  .c--catalogCard_action {
+    --hov-bgc: var(--text);
+    background: var(--link);
+    font: var(--label);
+  }
+  .c--catalogCard_action:focus-visible { outline-offset: calc(-1 * var(--s10)); }
+}

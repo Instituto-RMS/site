@@ -1,0 +1,23 @@
+<article class="c--catalogCard -ov:hidden -bdrs:40 -bd -hov:-bdc l--stack -jc:between">
+  <div class="l--stack -g:10 -p:30">
+    {% if show_event_date %}
+      {% if catalog_item.date and catalog_item.date | date(format="%Y-%m-%d") != "2099-12-31" %}
+      <time datetime="{{ catalog_item.date | date(format='%Y-%m-%d') }}">{{ catalog_item.extra.date_text | default(value=catalog_item.date | date(format="%d/%m/%Y")) }}</time>
+      {% else %}
+      <p>{{ catalog_item.extra.date_text | default(value="Data a marcar") }}</p>
+      {% endif %}
+    {% endif %}
+    <h2>{{ catalog_item.title }}</h2>
+    {% if catalog_item.description %}
+    <p>{{ catalog_item.description }}</p>
+    {% elif catalog_item.summary %}
+    {{ catalog_item.summary | safe }}
+    {% endif %}
+  </div>
+  <a class="c--catalogCard_action -py:15 -px:30 -c:base l--cluster -jc:between -hov:-bgc" href="{{ catalog_item.permalink }}" aria-label="{{ catalog_action }} · {{ catalog_item.title }}">
+    {{ catalog_action }}
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <path d="M3 10h14m-7-7 7 7-7 7" />
+    </svg>
+  </a>
+</article>

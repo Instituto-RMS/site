@@ -1,0 +1,73 @@
+@layer lism-custom {
+  .c--homeHero {
+    min-block-size: min(65svh, 4 * var(--s70));
+    --photo-shade: color-mix(in srgb, var(--text) 74%, transparent);
+  }
+
+  .c--homePhotoBand > img {
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .c--homePhotoBand::after {
+    position: absolute;
+    inset: 0;
+    background: var(--photo-shade);
+    content: "";
+  }
+
+  .c--homeDivider {
+    background: var(--link);
+    --photo-shade: color-mix(in srgb, var(--link) 65%, transparent);
+  }
+
+  .c--homeDivider h2,
+  main h3 {
+    font: var(--title);
+  }
+
+  .c--homeDivider p,
+  .c--homePillar p {
+    color: inherit;
+  }
+
+  .c--homePillar {
+    --pillar-bg: var(--text);
+    background: var(--pillar-bg);
+  }
+
+  .c--homePillar[data-tone="green"] {
+    --pillar-bg: var(--link);
+  }
+
+  .c--homePillar[data-tone="blue"] {
+    --pillar-bg: var(--brand-blue);
+  }
+
+  .c--homePillar .l--frame::after {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: var(--s30);
+    background: linear-gradient(var(--pillar-bg), transparent);
+    content: "";
+  }
+
+  .c--homePillar a {
+    border-color: currentColor;
+    background: transparent;
+    color: inherit;
+  }
+
+  .c--homePillar a:hover,
+  .c--homePillar a:focus-visible {
+    background: var(--base);
+    color: var(--text);
+    outline-color: var(--base);
+  }
+
+  .c--homeActivities :is(h2, h3) {
+    color: var(--link);
+  }
+}

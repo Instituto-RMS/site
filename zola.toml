@@ -88,101 +88,62 @@ theme = "light"
 lang = "pt-BR"
 loading = "lazy"
 
-# --- RMS-specific site content below (not part of the upstream Kita theme) ---
-# These tables drive `templates/home.html` and `templates/partials/footer.html`.
-# Anything marked TODO is a stubbed placeholder pending real data/links.
-
 [extra.home]
 hero_image = "images/hero-background.jpg"
-hero_eyebrow = "RIO MAKER SPACE"
-hero_headline = "Tecnologia aberta para transformar curiosidade em futuro."
-hero_subheadline = "Somos uma comunidade que conecta educação prática, projetos reais e pessoas que querem criar. Do primeiro circuito ao céu, fazemos tecnologia aberta acontecer no Rio de Janeiro."
-hero_cta_primary_label = "Quero participar"
-hero_cta_primary_url = "https://chat.whatsapp.com/JlSiWCgBQrkJ223PX8Cl3i"
-hero_cta_secondary_label = "Quero ser parceiro"
-hero_cta_secondary_url = "mailto:contato@riomakerspace.com.br?subject=Quero%20ser%20parceiro%20do%20RMS"
-
-# Section 2 — "Impacto que se mede" eyebrow/heading are rendered from
-# stats.toml; this controls the small section eyebrow label.
-impact_eyebrow = "Métricas da comunidade"
-
-# Section 3 — Três pilares
-pillars_eyebrow = "Fundamentos"
+hero_headline = "Onde curiosidade vira criação."
+intro = [
+  "O Rio Maker Space é uma comunidade itinerante de inventores, criadores e curiosos que aprendem colocando a mão na massa.",
+  "Levamos oficinas, encontros e projetos abertos para escolas, praças e eventos em todo o Rio.",
+]
 pillars_heading = "Três formas de fazer acontecer"
-pillars_support = "Criamos experiências onde tecnologia, aprendizagem e comunidade avançam juntas."
-pillar_images = [
-  "images/pillar-community.jpg",
-  "images/pillar-tech.jpg",
-  "images/pillar-maker.jpg",
-]
+pillars_text = "Criamos experiências onde curiosidade, invenção e comunidade avançam juntas — sem espaço físico fixo, indo até onde existe vontade de criar."
+divider_image = "images/maker-divider.jpg"
+divider_heading = "Cultura de quem pensa com as próprias mãos"
+divider_text = "Projetos e encontros que transformam conhecimento em experiências abertas, concretas e compartilháveis."
+activities_heading = "Projetos e eventos abertos"
+community_heading = "Feito em comunidade. Compartilhado em aberto."
+community_text = "O RMS constrói junto com inventores, escolas, grupos de pesquisa e espaços que acreditam no aprendizado prático e na criação coletiva."
+school_contact_url = "mailto:contato@riomakerspace.com.br?subject=Experi%C3%AAncia%20RMS%20para%20escola%20ou%20organiza%C3%A7%C3%A3o"
 
-# Section 4 — "Na prática": two cards (Projetos / Eventos)
-practice_eyebrow = "Na prática"
-practice_heading = "Da bancada ao céu"
-practice_support = "Projetos e encontros que transformam conhecimento em experiências abertas, concretas e compartilháveis."
+[[extra.home.pillars]]
+title = "Comunidade & Juventude"
+text = "A cultura maker como porta de entrada para aprender, inventar e pertencer — com acolhimento e espaço para qualquer pessoa criar."
+tone = "graphite"
+destination = "#comunidade"
+image = "images/pillar-community.jpg"
+alt = "Jovens participam de uma atividade de robótica do RMS"
 
-# Section 7 — CTA final: três portas de entrada (kept here in the flat
-# [extra.home] section so they aren't swallowed by a sub-table header below).
-final_heading = "Vamos construir o próximo projeto juntos?"
-final_eyebrow = "Próximos passos"
+[[extra.home.pillars]]
+title = "Criação Aberta"
+text = "Projetos, protótipos, ciência e arte compartilhados em aberto para que qualquer inventor possa explorar, adaptar e continuar."
+tone = "green"
+destination = "#projetos"
+image = "images/pillar-tech.jpg"
+alt = "Montagem de um circuito eletrônico na bancada"
 
-[extra.home.practice_projects]
-heading = "Projetos que exploram limites"
-text = "Desenvolvemos e apoiamos projetos de eletrônica, robótica, IoT e aeroespacial que saem da bancada para testar o mundo real."
+[[extra.home.pillars]]
+title = "Imersão Maker"
+text = "Vivências práticas para testar ideias, aprender errando e ajustando, e construir soluções reais com as próprias mãos."
+tone = "blue"
+destination = "#eventos"
+image = "images/pillar-maker.jpg"
+alt = "Participantes em uma oficina prática do RMS"
+
+[[extra.home.activities]]
+heading = "Projetos"
+id = "projetos"
+text = "Do Projeto ASA ao Foguete UIARA: experimentos coletivos, invenções e criações documentadas em aberto para qualquer pessoa explorar e replicar."
 image = "images/projects-hero.jpg"
-highlights = [
-  "Projeto ASA: 23 km de altitude",
-  "Foguete UIARA: apogeu de 1 km, em parceria com CBPF e UFRJ",
-  "BEC: sensores atmosféricos, telemetria e comunicação LoRa de longo alcance",
-]
-cta_label = "Conheça nossos projetos"
-cta_url = "$BASE_URL/projects"
+section = "projects/_index.md"
+cta_label = "Explorar projetos"
 
-[extra.home.practice_events]
-heading = "Eventos que conectam pessoas"
-text = "Reunimos makers, estudantes, pesquisadores, famílias e comunidades para descobrir, testar e construir tecnologia junto."
+[[extra.home.activities]]
+heading = "Eventos"
+id = "eventos"
+text = "Arduino Day, oficinas práticas, exposições interativas e encontros abertos que conectam criadores, escolas e famílias."
 image = "images/events-hero.jpg"
-highlights = [
-  "Arduino Day: encontros anuais de tecnologia aberta e criação coletiva",
-  "Palestras, competições, exposições interativas e demonstrações técnicas",
-  "Conexão entre comunidades, grupos de pesquisa e instituições de ensino",
-]
-cta_label = "Veja nossos eventos"
-cta_url = "$BASE_URL/events"
-
-# Section 5 — Próximos encontros fallback (shown when no upcoming events)
-[extra.home.upcoming_fallback]
-heading = "O próximo projeto pode começar com você"
-text = "Acompanhe os próximos encontros, projetos e experiências da comunidade RMS."
-fallback_text = "Quer receber os próximos convites do RMS? Entre para a comunidade e acompanhe nossos canais."
-cta_label = "Quero acompanhar"
-cta_url = "https://chat.whatsapp.com/JlSiWCgBQrkJ223PX8Cl3i"
-
-# Section 6 — Comunidade, parceiros e conhecimento aberto
-[extra.home.community]
-heading = "Feito em comunidade. Compartilhado em aberto."
-text = "O RMS constrói junto com makers, escolas, grupos de pesquisa, instituições e comunidades que acreditam que tecnologia deve ser acessível, prática e compartilhável."
-open_source_heading = "Conhecimento aberto por princípio"
-open_source_text = "Projetos, aprendizados e processos que podem ser compartilhados, adaptados e levados adiante. A documentação faz parte do que construímos."
-open_source_cta_label = "Explorar documentação e repositórios"
-open_source_url = "https://github.com/Instituto-RMS"
-
-# Section 7 — CTA final: three doors (final_heading / final_eyebrow are
-# defined above in the flat [extra.home] section; the array is here).
-[[extra.home.final_ctas]]
-text = "Quero criar, aprender e me aproximar da comunidade maker."
-cta_label = "Quero participar"
-cta_url = "https://chat.whatsapp.com/JlSiWCgBQrkJ223PX8Cl3i"
-
-[[extra.home.final_ctas]]
-text = "Quero conversar sobre atividades, eventos ou experiências de tecnologia aberta."
-cta_label = "Levar para minha escola ou organização"
-cta_url = "mailto:contato@riomakerspace.com.br?subject=Experi%C3%AAncia%20RMS%20para%20escola%20ou%20organiza%C3%A7%C3%A3o"
-
-[[extra.home.final_ctas]]
-text = "Quero apoiar, cocriar ou conectar o RMS a uma nova oportunidade."
-cta_label = "Quero construir uma parceria"
-cta_url = "mailto:contato@riomakerspace.com.br?subject=Parceria%20com%20o%20RMS"
+section = "events/_index.md"
+cta_label = "Ver eventos"
 
 [extra.contact]
 email = "contato@riomakerspace.com.br"
