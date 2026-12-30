@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rio Maker Space (RMS) — Projetos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+        <!-- Brand Imagotipo RMS (Original Verde 347 C) -->
+        <a href="../rms-home/RioMakerSpaceHome.html" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rms-verde rounded-sm" aria-label="Rio Maker Space — Início">
+          <svg width="136" height="36" viewBox="0 0 136 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Isotipo RMS (Glider / PCB pads) -->
+            <rect x="0" y="0" width="36" height="36" rx="4" fill="#009946"></rect>
+            <!-- Top-left 3 cells -->
+            <rect x="4" y="4" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="7.5" cy="7.5" r="1.8" fill="#009946"></circle>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="16.5" cy="7.5" r="1.8" fill="#009946"></circle>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="7.5" cy="16.5" r="1.8" fill="#009946"></circle>
+            <!-- Bottom-right 3 cells -->
+            <rect x="25" y="16" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="28.5" cy="19.5" r="1.8" fill="#009946"></circle>
+            <rect x="16" y="25" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="19.5" cy="28.5" r="1.8" fill="#009946"></circle>
+            <rect x="25" y="25" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="28.5" cy="28.5" r="1.8" fill="#009946"></circle>
+            <!-- Wordmark RMS -->
+            <text x="44" y="27" fill="#009946" font-family="Orbitron, sans-serif" font-weight="700" font-size="25" letter-spacing="1">RMS</text>
+          </svg>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+          <a href="#topo" aria-current="page" class="font-label text-label-lg text-light-primary transition-colors duration-state-change">Projetos</a>
+          <a href="../rms-home/RioMakerSpaceHome.html#eventos" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Eventos</a>
+          <details class="relative group">
+            <summary class="list-none cursor-pointer inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change select-none">
+              <span>Sobre</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="absolute left-0 mt-3 w-52 rounded-lg border border-light-outline-variant bg-light-surface shadow-lg py-2 z-40">
+              <a href="../rms-quem-somos/RioMakerSpaceQuemSomos.html#quem-somos" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Quem somos</a>
+              <a href="../rms-quem-somos/RioMakerSpaceQuemSomos.html#nossa-historia" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Nossa história</a>
+              <a href="../rms-quem-somos/RioMakerSpaceQuemSomos.html#por-que-existimos" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Missão e valores</a>
+              <a href="../rms-quem-somos/RioMakerSpaceQuemSomos.html#quem-faz" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Equipe</a>
+            </div>
+          </details>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <a href="#propor" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-md border border-light-outline-variant text-light-on-surface bg-light-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            Quero ser parceiro
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#propor" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label hover:bg-rms-verde focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rms-verde focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Quero participar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="topo" class="flex-1">
+
+      <!-- 1. Abertura Editorial Limpa (mesma linguagem da Home) -->
+      <section class="py-14 md:py-16 bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-3xl mx-auto px-page-margin flex flex-col items-center text-center gap-3">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Projetos
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            De robôs a foguetes, conheça o que a comunidade do RMS já construiu com as próprias mãos.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Grade com os 8 Projetos Reais (cards brancos, sem fotos, sem tags, foco no verde RMS) -->
+      <section id="catalogo" class="py-section bg-light-surface">
+        <div class="max-w-5xl mx-auto px-page-margin">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+            <!-- 1. Arco Cantante -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col justify-between overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface h-full hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-2 p-6">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Arco Cantante
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Arco voltaico musical: Arduino + Flyback geram arcos de até 30.000V modulados por áudio via oscilador Hartley.
+                </p>
+              </div>
+              <a href="#propor" class="flex items-center justify-between px-6 py-3 bg-light-primary text-light-on-primary hover:bg-rms-verde font-label text-label-lg transition-colors duration-state-change">
+                <span>Ver detalhes</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 2. Balão de Exploração Científica (BEC 2019) -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col justify-between overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface h-full hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-2 p-6">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                  Balão de Exploração Científica (BEC 2019)
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Balão de gás hélio com instrumentos de pesquisa para explorar a atmosfera até 25 km.
+                </p>
+              </div>
+              <a href="#propor" class="flex items-center justify-between px-6 py-3 bg-light-primary text-light-on-primary hover:bg-rms-verde font-label text-label-lg transition-colors duration-state-change">
+                <span>Ver detalhes</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 3. Foguete UIARA — Apogeu de 1 km -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col justify-between overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface h-full hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-2 p-6">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                  Foguete UIARA — Apogeu de 1 km
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Foguete desenvolvido em parceria com CBPF e UFRJ para alcançar apogeu de 1 km.
+                </p>
+              </div>
+              <a href="#propor" class="flex items-center justify-between px-6 py-3 bg-light-primary text-light-on-primary hover:bg-rms-verde font-label text-label-lg transition-colors duration-state-change">
+                <span>Ver detalhes</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 4. Link LASER -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col justify-between overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface h-full hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-2 p-6">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Link LASER
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Transmissão de áudio por feixe LASER: Arduino modula música via luz, captada por transistor 2N3055 adaptado como fotoreceptor fotovoltaico.
+                </p>
+              </div>
+              <a href="#propor" class="flex items-center justify-between px-6 py-3 bg-light-primary text-light-on-primary hover:bg-rms-verde font-label text-label-lg transition-colors duration-state-change">
+                <span>Ver detalhes</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 5. Projeto ASA — Asa com Aviônica de Satélite -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col justify-between overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface h-full hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-2 p-6">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                  Projeto ASA — Asa com Aviônica de Satélite
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Asa de papel pluma com aviônica de satélite guiada de volta ao ponto de lançamento.
+                </p>
+              </div>
+              <a href="#propor" class="flex items-center justify-between px-6 py-3 bg-light-primary text-light-on-primary hover:bg-rms-verde font-label text-label-lg transition-colors duration-state-change">
+                <span>Ver detalhes</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 6. Ressonador Harmônico com Arduino -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col justify-between overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface h-full hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-2 p-6">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                  Ressonador Harmônico com Arduino
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Demonstração prática de ressonância harmônica: Arduino gera tons de 440Hz e 392Hz que fazem um diapasão vibrar por simpatia.
+                </p>
+              </div>
+              <a href="#propor" class="flex items-center justify-between px-6 py-3 bg-light-primary text-light-on-primary hover:bg-rms-verde font-label text-label-lg transition-colors duration-state-change">
+                <span>Ver detalhes</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 7. Robô Eron -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col justify-between overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface h-full hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-2 p-6">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Robô Eron
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Robô autônomo com sensor ultrassônico inspirado na ecolocalização de morcegos e golfinhos, construído com Arduino Uno e ponte H.
+                </p>
+              </div>
+              <a href="#propor" class="flex items-center justify-between px-6 py-3 bg-light-primary text-light-on-primary hover:bg-rms-verde font-label text-label-lg transition-colors duration-state-change">
+                <span>Ver detalhes</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+            <!-- 8. StarChain — Infraestrutura Orbital para Blockchain -->
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="flex flex-col justify-between overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface h-full hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex flex-col gap-2 p-6">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">
+                  StarChain — Infraestrutura Orbital para Blockchain
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Constelação de satélites em órbita terrestre baixa para processamento blockchain descentralizado.
+                </p>
+              </div>
+              <a href="#propor" class="flex items-center justify-between px-6 py-3 bg-light-primary text-light-on-primary hover:bg-rms-verde font-label text-label-lg transition-colors duration-state-change">
+                <span>Ver detalhes</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Convite para Propor ou Colaborar em Projetos -->
+      <section id="propor" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-3xl mx-auto px-page-margin flex flex-col items-center text-center gap-6">
+          <div class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Tem uma ideia para construir junto?
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Se você quer testar um experimento, documentar uma invenção ou apoiar um próximo protótipo do RMS, chega junto.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="mailto:contato@riomakerspace.com.br?subject=Propor%20projeto%20no%20RMS" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-rms-verde transition-colors duration-state-change">
+              Propor um projeto
+            </a>
+            <a href="../rms-home/RioMakerSpaceHome.html" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:border-rms-verde hover:text-light-primary transition-colors duration-state-change">
+              Voltar para a Home
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Grafite Pantone 426 C + Logo Negativo) -->
+    <footer class="bg-rms-grafite text-light-surface py-12 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="flex flex-col gap-3">
+          <!-- Imagotipo RMS Negativo (Branco sobre fundo escuro) -->
+          <svg width="136" height="36" viewBox="0 0 136 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RMS — Rio Maker Space">
+            <rect x="0" y="0" width="36" height="36" rx="4" fill="#FFFFFF"></rect>
+            <rect x="4" y="4" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="7.5" cy="7.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="16.5" cy="7.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="7.5" cy="16.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="25" y="16" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="28.5" cy="19.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="16" y="25" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="19.5" cy="28.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="25" y="25" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="28.5" cy="28.5" r="1.8" fill="#FFFFFF"></circle>
+            <text x="44" y="27" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-weight="700" font-size="25" letter-spacing="1">RMS</text>
+          </svg>
+          <p class="font-body text-body-sm text-light-surface-container">
+            Onde curiosidade vira criação.
+          </p>
+        </div>
+
+        <div class="flex flex-col md:items-end gap-2">
+          <div class="flex flex-wrap items-center gap-6 font-label text-label-lg text-light-surface">
+            <a href="mailto:contato@riomakerspace.com.br" class="hover:text-primary-container transition-colors duration-state-change">contato@riomakerspace.com.br</a>
+            <a href="#topo" class="hover:text-primary-container transition-colors duration-state-change">Instagram</a>
+            <a href="#topo" class="hover:text-primary-container transition-colors duration-state-change">LinkedIn</a>
+            <a href="#topo" class="hover:text-primary-container transition-colors duration-state-change">GitHub</a>
+          </div>
+          <p class="font-body text-body-sm text-light-outline-variant">
+            © 2015 – 2027 Rio Maker Space
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</body></html>

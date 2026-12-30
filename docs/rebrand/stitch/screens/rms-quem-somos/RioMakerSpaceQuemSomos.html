@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rio Maker Space (RMS) — Sobre</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+        <!-- Brand Imagotipo RMS (Original Verde 347 C) -->
+        <a href="../rms-home/RioMakerSpaceHome.html" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rms-verde rounded-sm" aria-label="Rio Maker Space — Início">
+          <svg width="136" height="36" viewBox="0 0 136 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="36" height="36" rx="4" fill="#009946"></rect>
+            <rect x="4" y="4" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="7.5" cy="7.5" r="1.8" fill="#009946"></circle>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="16.5" cy="7.5" r="1.8" fill="#009946"></circle>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="7.5" cy="16.5" r="1.8" fill="#009946"></circle>
+            <rect x="25" y="16" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="28.5" cy="19.5" r="1.8" fill="#009946"></circle>
+            <rect x="16" y="25" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="19.5" cy="28.5" r="1.8" fill="#009946"></circle>
+            <rect x="25" y="25" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="28.5" cy="28.5" r="1.8" fill="#009946"></circle>
+            <text x="44" y="27" fill="#009946" font-family="Orbitron, sans-serif" font-weight="700" font-size="25" letter-spacing="1">RMS</text>
+          </svg>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+          <a href="../rms-projetos/RioMakerSpaceProjetos.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Projetos</a>
+          <a href="../rms-home/RioMakerSpaceHome.html#eventos" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Eventos</a>
+          <details class="relative group">
+            <summary aria-current="page" class="list-none cursor-pointer inline-flex items-center gap-1 font-label text-label-lg text-light-primary transition-colors duration-state-change select-none">
+              <span>Sobre</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="absolute left-0 mt-3 w-52 rounded-lg border border-light-outline-variant bg-light-surface shadow-lg py-2 z-40">
+              <a href="#quem-somos" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Quem somos</a>
+              <a href="#nossa-historia" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Nossa história</a>
+              <a href="#por-que-existimos" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Missão e valores</a>
+              <a href="#quem-faz" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Equipe</a>
+            </div>
+          </details>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <a href="#parcerias" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-md border border-light-outline-variant text-light-on-surface bg-light-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            Quero ser parceiro
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="mailto:contato@riomakerspace.com.br" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label hover:bg-rms-verde focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rms-verde focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Quero participar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="topo" class="flex-1 bg-light-surface">
+      <div class="max-w-5xl mx-auto px-page-margin py-14 md:py-16">
+
+        <!-- Título da página -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface mb-10">
+          Sobre
+        </h1>
+
+        <!-- Layout de texto editorial + Sumário lateral -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Coluna de texto simples -->
+          <div class="lg:col-span-8 flex flex-col gap-10">
+
+            <section id="quem-somos" class="flex flex-col gap-4 scroll-mt-28">
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                Quem somos
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Em 2015, um grupo de makers, estudantes e entusiastas começou a se reunir no Rio de Janeiro com uma ideia simples: criar um movimento colaborativo onde qualquer pessoa pudesse construir, aprender e compartilhar. Desse movimento nasceram as iniciativas que nos trouxeram até aqui: o Carioca Hacker Space (2016), o Rio Hacker Maker Space (2018) e, em 2021, o Rio Maker Space.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Ao longo dessa trajetória, reunimos pessoas para desenvolver projetos como foguetes experimentais, balões estratosféricos, robótica, aviônica de satélites e diversas outras iniciativas de ciência, criação e inovação, sempre de forma colaborativa, gratuita e acessível.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Com o amadurecimento da comunidade e o crescimento do número de participantes, projetos e parceiros, o RMS evoluiu naturalmente. Deixamos de ser apenas um espaço para desenvolver projetos próprios e passamos a atuar como uma organização dedicada a fortalecer o ecossistema de inovação. Hoje, nosso papel é potencializar grupos, entidades, instituições e qualquer agrupamento de pessoas que compartilhe o propósito de promover o desenvolvimento prático e a educação.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Essa evolução ampliou nosso alcance sem perder nossa essência colaborativa. O RMS passou a conectar pessoas, compartilhar conhecimento, apoiar iniciativas e criar oportunidades para que crianças, jovens e adultos tenham acesso à educação prática de qualidade, fortalecendo a cultura maker.
+              </p>
+            </section>
+
+            <section id="o-que-fazemos" class="flex flex-col gap-6 pt-6 border-t border-light-outline-variant scroll-mt-28">
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                O que fazemos
+              </h2>
+
+              <div id="projetos-engenharia" class="flex flex-col gap-2 scroll-mt-28">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Projetos de engenharia e ciência
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Foguetes experimentais, balões estratosféricos (BEC), aviônica de satélite (Projeto ASA), arcos voltaicos, links laser de áudio e sistemas LoRa/ESP32 para telemetria. Da bancada para o campo, com documentação aberta.
+                </p>
+              </div>
+
+              <div id="eventos-rms" class="flex flex-col gap-2 scroll-mt-28">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Eventos
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Organizamos a edição carioca do Arduino Day, reunindo a comunidade para oficinas, palestras e exposição de projetos, além do Hackanoel, um encontro maker para crianças e famílias transformarem materiais reciclados em invenções. Também participamos de eventos como B-Sides Rio de Janeiro e Ciberajuda.
+                </p>
+              </div>
+
+              <div id="educacao" class="flex flex-col gap-2 scroll-mt-28">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Educação e formação
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Oficinas de Arduino, solda, eletrônica básica, programação e prototipagem, além de atividades com escolas públicas para levar experimentação prática para a sala de aula.
+                </p>
+              </div>
+
+              <div id="comunidade-rede" class="flex flex-col gap-2 scroll-mt-28">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Comunidade e rede
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Conexão contínua com grupos de pesquisa, coletivos independentes e instituições de ensino, mantendo encontros e conhecimento circulando em rede e colaboração.
+                </p>
+              </div>
+            </section>
+
+            <section id="por-que-existimos" class="flex flex-col gap-3 pt-6 border-t border-light-outline-variant scroll-mt-28">
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                Por que existimos
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Acreditamos que aprender construindo muda a forma como as pessoas enxergam o mundo. Existimos para manter portas abertas, incentivar a curiosidade e garantir que qualquer pessoa interessada encontre companhia, referência e espaço para tirar suas ideias do papel.
+              </p>
+            </section>
+
+            <section id="parcerias" class="flex flex-col gap-3 pt-6 border-t border-light-outline-variant scroll-mt-28">
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                Parcerias
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Já colaboramos com CBPF, UFRJ (Minerva Rockets), UERJ Sats, Ajuda Robótica, Galileu Robotics, SORA Produções, B-Sides RJ, UVA, OBA e outras instituições que acreditam na cultura maker. Se sua organização quiser somar, é só entrar em contato pelo e-mail <a href="mailto:contato@riomakerspace.com.br" class="text-light-primary hover:underline">contato@riomakerspace.com.br</a>.
+              </p>
+            </section>
+
+            <section id="quem-faz" class="flex flex-col gap-3 pt-6 border-t border-light-outline-variant scroll-mt-28">
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                Quem faz o RMS
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                O RMS é mantido por uma equipe voluntária de diretoria, coordenação e membros da comunidade que doam tempo, ferramentas e conhecimento para manter projetos e encontros vivos.
+              </p>
+            </section>
+
+            <section id="nossa-historia" class="flex flex-col gap-4 pt-6 border-t border-light-outline-variant scroll-mt-28">
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                Nossa história
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                A trajetória do Rio Maker Space é marcada por iniciativa coletiva e vontade de construir. Começou em 2015 como um grupo de makers, estudantes e profissionais que queriam um espaço colaborativo para criar, aprender e compartilhar.
+              </p>
+              <ul class="flex flex-col gap-3 pl-5 list-disc text-light-on-surface-variant">
+                <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                  <strong class="font-semibold text-light-on-surface">2016 — Carioca Hacker Space (CHS):</strong> a primeira iniciativa formal, fundada em 25 de julho de 2016, com foco em eletrônica, programação, segurança da informação e hardware hacking.
+                </li>
+                <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                  <strong class="font-semibold text-light-on-surface">2018 — Rio Hacker Maker Space (RHMS):</strong> da fusão do CHS com o Rio Hacker Space (RHS), nasceu o RHMS em agosto de 2018, ampliando o escopo para robótica, automação e projetos aeroespaciais.
+                </li>
+                <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                  <strong class="font-semibold text-light-on-surface">2021 — Rio Maker Space (RMS):</strong> em 17 de fevereiro de 2021, o núcleo maker se reorganizou sob o nome atual, consolidando-se como uma organização voltada a fortalecer o ecossistema de inovação com educação, código aberto e impacto comunitário no centro.
+                </li>
+              </ul>
+            </section>
+
+            <section id="espaco-memoria" class="flex flex-col gap-4 pt-6 border-t border-light-outline-variant scroll-mt-28">
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                Espaço Memória
+              </h2>
+              <div id="felipe-navarro" class="flex flex-col gap-2 scroll-mt-28">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                  Felipe Navarro
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Felipe foi um dos membros fundadores do Carioca Hacker Space (CHS). Generoso, criativo e apaixonado por eletrônica, deixou um legado de colaboração e amizade. Nosso espaço de memória é uma homenagem permanente à sua contribuição.
+                </p>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Sumário lateral (estilo editorial limpo) -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-28 border-l border-light-outline-variant pl-6" aria-label="Sumário da página">
+            <h2 class="font-title text-label-lg text-light-on-surface mb-4">
+              Sumário
+            </h2>
+            <nav class="flex flex-col gap-2.5 font-body text-body-sm text-light-on-surface-variant">
+              <a href="#quem-somos" class="hover:text-light-primary transition-colors duration-state-change">Quem somos</a>
+              <div class="flex flex-col gap-2">
+                <a href="#o-que-fazemos" class="hover:text-light-primary transition-colors duration-state-change">O que fazemos</a>
+                <div class="flex flex-col gap-1.5 pl-4 border-l border-light-outline-variant">
+                  <a href="#projetos-engenharia" class="hover:text-light-primary transition-colors duration-state-change">Projetos de engenharia e ciência</a>
+                  <a href="#eventos-rms" class="hover:text-light-primary transition-colors duration-state-change">Eventos</a>
+                  <a href="#educacao" class="hover:text-light-primary transition-colors duration-state-change">Educação e formação</a>
+                  <a href="#comunidade-rede" class="hover:text-light-primary transition-colors duration-state-change">Comunidade e rede</a>
+                </div>
+              </div>
+              <a href="#por-que-existimos" class="hover:text-light-primary transition-colors duration-state-change">Por que existimos</a>
+              <a href="#parcerias" class="hover:text-light-primary transition-colors duration-state-change">Parcerias</a>
+              <a href="#quem-faz" class="hover:text-light-primary transition-colors duration-state-change">Quem faz o RMS</a>
+              <a href="#nossa-historia" class="hover:text-light-primary transition-colors duration-state-change">Nossa história</a>
+              <div class="flex flex-col gap-2">
+                <a href="#espaco-memoria" class="hover:text-light-primary transition-colors duration-state-change">Espaço Memória</a>
+                <div class="flex flex-col gap-1.5 pl-4 border-l border-light-outline-variant">
+                  <a href="#felipe-navarro" class="hover:text-light-primary transition-colors duration-state-change">Felipe Navarro</a>
+                </div>
+              </div>
+            </nav>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer (Grafite Pantone 426 C + Logo Negativo) -->
+    <footer class="bg-rms-grafite text-light-surface py-12 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="flex flex-col gap-3">
+          <svg width="136" height="36" viewBox="0 0 136 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RMS — Rio Maker Space">
+            <rect x="0" y="0" width="36" height="36" rx="4" fill="#FFFFFF"></rect>
+            <rect x="4" y="4" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="7.5" cy="7.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="16.5" cy="7.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="7.5" cy="16.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="25" y="16" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="28.5" cy="19.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="16" y="25" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="19.5" cy="28.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="25" y="25" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="28.5" cy="28.5" r="1.8" fill="#FFFFFF"></circle>
+            <text x="44" y="27" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-weight="700" font-size="25" letter-spacing="1">RMS</text>
+          </svg>
+          <p class="font-body text-body-sm text-light-surface-container">
+            Onde curiosidade vira criação.
+          </p>
+        </div>
+
+        <div class="flex flex-col md:items-end gap-2">
+          <div class="flex flex-wrap items-center gap-6 font-label text-label-lg text-light-surface">
+            <a href="mailto:contato@riomakerspace.com.br" class="hover:text-primary-container transition-colors duration-state-change">contato@riomakerspace.com.br</a>
+            <a href="#topo" class="hover:text-primary-container transition-colors duration-state-change">Instagram</a>
+            <a href="#topo" class="hover:text-primary-container transition-colors duration-state-change">LinkedIn</a>
+            <a href="#topo" class="hover:text-primary-container transition-colors duration-state-change">GitHub</a>
+          </div>
+          <p class="font-body text-body-sm text-light-outline-variant">
+            © 2015 – 2027 Rio Maker Space
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</body></html>

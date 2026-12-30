@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rio Maker Space (RMS) — Tecnologia Aberta</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-6">
+        <!-- Brand Imagotipo RMS (Original Verde 347 C) -->
+        <a href="#inicio" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rms-verde rounded-sm" aria-label="Rio Maker Space — Início">
+          <svg width="136" height="36" viewBox="0 0 136 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Isotipo RMS (Glider / PCB pads) -->
+            <rect x="0" y="0" width="36" height="36" rx="4" fill="#009946"></rect>
+            <!-- Top-left 3 cells -->
+            <rect x="4" y="4" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="7.5" cy="7.5" r="1.8" fill="#009946"></circle>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="16.5" cy="7.5" r="1.8" fill="#009946"></circle>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="7.5" cy="16.5" r="1.8" fill="#009946"></circle>
+            <!-- Bottom-right 3 cells -->
+            <rect x="25" y="16" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="28.5" cy="19.5" r="1.8" fill="#009946"></circle>
+            <rect x="16" y="25" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="19.5" cy="28.5" r="1.8" fill="#009946"></circle>
+            <rect x="25" y="25" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+            <circle cx="28.5" cy="28.5" r="1.8" fill="#009946"></circle>
+            <!-- Wordmark RMS -->
+            <text x="44" y="27" fill="#009946" font-family="Orbitron, sans-serif" font-weight="700" font-size="25" letter-spacing="1">RMS</text>
+          </svg>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+          <a href="../rms-projetos/RioMakerSpaceProjetos.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Projetos</a>
+          <a href="#eventos" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">Eventos</a>
+          <details class="relative group">
+            <summary class="list-none cursor-pointer inline-flex items-center gap-1 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change select-none">
+              <span>Sobre</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="absolute left-0 mt-3 w-52 rounded-lg border border-light-outline-variant bg-light-surface shadow-lg py-2 z-40">
+              <a href="../rms-quem-somos/RioMakerSpaceQuemSomos.html#quem-somos" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Quem somos</a>
+              <a href="../rms-quem-somos/RioMakerSpaceQuemSomos.html#nossa-historia" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Nossa história</a>
+              <a href="../rms-quem-somos/RioMakerSpaceQuemSomos.html#por-que-existimos" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Missão e valores</a>
+              <a href="../rms-quem-somos/RioMakerSpaceQuemSomos.html#quem-faz" class="block px-4 py-2 font-body text-body-sm text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Equipe</a>
+            </div>
+          </details>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <a href="#participar" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-md border border-light-outline-variant text-light-on-surface bg-light-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            Quero ser parceiro
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#participar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label hover:bg-rms-verde focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rms-verde focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Quero participar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero em tela cheia com título centralizado -->
+      <section id="inicio" class="relative min-h-[540px] md:min-h-[620px] flex items-center bg-rms-grafite overflow-hidden">
+        <img src="../../images/real_hero_background.jpg" alt="Comunidade do Rio Maker Space reunida após encontro maker" class="absolute inset-0 w-full h-full object-cover object-center">
+        <!-- Scrim for WCAG AA contrast on hero copy -->
+        <div class="absolute inset-0 bg-rms-grafite/75"></div>
+
+        <div class="relative z-10 w-full max-w-4xl mx-auto px-page-margin py-section text-center">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-surface text-balance">
+            Onde curiosidade vira criação.
+          </h1>
+        </div>
+      </section>
+
+      <!-- 2. Curtíssima Introdução Falada -->
+      <section class="bg-light-surface py-14 border-b border-light-outline-variant">
+        <div class="max-w-3xl mx-auto px-page-margin flex flex-col items-center text-center gap-6">
+          <div class="flex flex-col gap-3 max-w-xl">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              O Rio Maker Space é uma comunidade itinerante de inventores, criadores e curiosos que aprendem colocando a mão na massa.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Levamos oficinas, encontros e projetos abertos para escolas, praças e eventos em todo o Rio.
+            </p>
+          </div>
+
+          <!-- Pill CTAs -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <a href="#participar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label hover:bg-rms-verde focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rms-verde focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Quero participar</span>
+            </a>
+            <a href="#projetos" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full border border-light-primary text-light-primary bg-light-surface font-label hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rms-verde focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Explorar projetos</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Três formas de fazer acontecer (Arduino-style tall cards with top copy & bottom full-bleed photo) -->
+      <section id="pilares" class="py-section bg-light-surface">
+        <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-10">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Três formas de fazer acontecer
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Criamos experiências onde curiosidade, invenção e comunidade avançam juntas — sem espaço físico fixo, indo até onde existe vontade de criar.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Pilar 1 (Grafite Pantone 426 C) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between rounded-lg bg-rms-grafite text-light-surface overflow-hidden h-full">
+              <div class="p-7 pb-6 flex flex-col items-start gap-4">
+                <h3 data-design-text-token="headline-md" class="font-title text-headline-md text-light-surface text-balance">Comunidade &amp; Juventude</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container-low text-pretty">
+                  A cultura maker como porta de entrada para aprender, inventar e pertencer — com acolhimento e espaço para qualquer pessoa criar.
+                </p>
+                <a href="#comunidade" class="mt-1 inline-flex items-center justify-center px-5 py-2 rounded-full border border-light-surface text-light-surface font-label text-label-sm uppercase hover:bg-light-surface hover:text-rms-grafite transition-colors duration-state-change">
+                  Explorar
+                </a>
+              </div>
+              <div class="relative h-60 w-full mt-auto overflow-hidden">
+                <img src="../../images/real_pillar_community.jpg" alt="Jovens e crianças interagindo com robótica em atividade aberta do RMS" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-rms-grafite to-transparent"></div>
+              </div>
+            </article>
+
+            <!-- Pilar 2 (Verde RMS) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between rounded-lg bg-light-primary text-light-on-primary overflow-hidden h-full">
+              <div class="p-7 pb-6 flex flex-col items-start gap-4">
+                <h3 data-design-text-token="headline-md" class="font-title text-headline-md text-light-surface text-balance">Criação Aberta</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container-low text-pretty">
+                  Projetos, protótipos, ciência e arte compartilhados em aberto para que qualquer inventor possa explorar, adaptar e continuar.
+                </p>
+                <a href="#projetos" class="mt-1 inline-flex items-center justify-center px-5 py-2 rounded-full border border-light-surface text-light-surface font-label text-label-sm uppercase hover:bg-light-surface hover:text-light-primary transition-colors duration-state-change">
+                  Explorar
+                </a>
+              </div>
+              <div class="relative h-60 w-full mt-auto overflow-hidden">
+                <img src="../../images/real_pillar_tech.jpg" alt="Maker montando circuito eletrônico e bateria na bancada" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-light-primary to-transparent"></div>
+              </div>
+            </article>
+
+            <!-- Pilar 3 (Azul Circuito Pantone 647 C) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col justify-between rounded-lg bg-light-secondary text-light-on-secondary overflow-hidden h-full">
+              <div class="p-7 pb-6 flex flex-col items-start gap-4">
+                <h3 data-design-text-token="headline-md" class="font-title text-headline-md text-light-surface text-balance">Imersão Maker</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container-low text-pretty">
+                  Vivências práticas para testar ideias, aprender errando e ajustando, e construir soluções reais com as próprias mãos.
+                </p>
+                <a href="#eventos" class="mt-1 inline-flex items-center justify-center px-5 py-2 rounded-full border border-light-surface text-light-surface font-label text-label-sm uppercase hover:bg-light-surface hover:text-light-secondary transition-colors duration-state-change">
+                  Explorar
+                </a>
+              </div>
+              <div class="relative h-60 w-full mt-auto overflow-hidden">
+                <img src="../../images/real_pillar_maker.jpg" alt="Participantes em oficina prática de robótica e eletrônica" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-light-secondary to-transparent"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Divisória Artística Vetorial (Inspiração Tinkercad em Verde RMS) -->
+      <section class="relative py-10 md:py-12 bg-light-primary overflow-hidden">
+        <img src="../../images/divider_maker_vector.jpg" alt="Ilustração vetorial geométrica em verde com ícones da cultura maker" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-rms-grafite/25"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-page-margin">
+          <div class="max-w-2xl mx-auto flex flex-col items-center text-center gap-2">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-surface text-balance">
+              Cultura de quem pensa com as próprias mãos
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-surface-container-low text-pretty">
+              Projetos e encontros que transformam conhecimento em experiências abertas, concretas e compartilháveis.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Projetos & Eventos (2 linhas compactas: 1. Projetos, 2. Eventos) -->
+      <section id="projetos" class="py-section bg-light-surface border-t border-light-outline-variant">
+        <div class="max-w-5xl mx-auto px-page-margin flex flex-col gap-12">
+          <div class="flex flex-col items-center text-center gap-3 max-w-2xl mx-auto">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+              Projetos e eventos abertos
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-12">
+            <!-- 1. Projetos -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-7 flex flex-col items-start gap-3">
+                <h3 data-design-text-token="headline-md" class="font-title text-headline-md text-light-primary">Projetos</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Do Projeto ASA ao Foguete UIARA: experimentos coletivos, invenções e criações documentadas em aberto para qualquer pessoa explorar e replicar.
+                </p>
+                <a href="#participar" class="mt-1 inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-rms-verde transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explorar projetos</span>
+                </a>
+              </div>
+              <div class="md:col-span-5 flex md:justify-end">
+                <div class="w-full max-w-xs h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant">
+                  <img src="../../images/real_projects_hero.jpg" alt="Equipe do Rio Maker Space preparando o Projeto ASA" class="w-full h-full object-cover object-center">
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Eventos -->
+            <article id="eventos" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div class="md:col-span-7 flex flex-col items-start gap-3">
+                <h3 data-design-text-token="headline-md" class="font-title text-headline-md text-light-primary">Eventos</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Arduino Day, oficinas práticas, exposições interativas e encontros abertos que conectam criadores, escolas e famílias.
+                </p>
+                <a href="#participar" class="mt-1 inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-rms-verde transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Ver eventos</span>
+                </a>
+              </div>
+              <div class="md:col-span-5 flex md:justify-end">
+                <div class="w-full max-w-xs h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant">
+                  <img src="../../images/real_events_hero.jpg" alt="Exposição interativa e demonstração técnica em evento do Rio Maker Space" class="w-full h-full object-cover object-center">
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Comunidade e Parceiros + Convite -->
+      <section id="comunidade" class="py-section bg-light-surface-container-low border-t border-light-outline-variant">
+        <div class="max-w-5xl mx-auto px-page-margin flex flex-col gap-12">
+          <div class="flex flex-col items-center text-center gap-4 max-w-2xl mx-auto">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Feito em comunidade. Compartilhado em aberto.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              O RMS constrói junto com inventores, escolas, grupos de pesquisa e espaços que acreditam no aprendizado prático e na criação coletiva.
+            </p>
+          </div>
+
+          <!-- Parceiros -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <span class="px-4 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">CBPF</span>
+            <span class="px-4 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">UFRJ · Minerva Rockets</span>
+            <span class="px-4 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">UERJ Sats</span>
+            <span class="px-4 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">GFRJ</span>
+            <span class="px-4 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">Galileu Robotics</span>
+            <span class="px-4 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">OBA</span>
+          </div>
+
+          <!-- Convite em 3 frentes -->
+          <div id="participar" class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-light-outline-variant items-stretch">
+            <div class="flex flex-col justify-between items-start gap-5">
+              <div class="flex flex-col gap-2">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">group_add</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Criar e aprender</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Quero me aproximar da comunidade maker e receber os próximos convites do RMS.</p>
+              </div>
+              <a href="mailto:contato@riomakerspace.com.br?subject=Quero%20participar%20do%20RMS" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-rms-verde transition-colors duration-state-change">
+                Quero participar
+              </a>
+            </div>
+
+            <div class="flex flex-col justify-between items-start gap-5">
+              <div class="flex flex-col gap-2">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">school</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Escolas e instituições</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Quero conversar sobre oficinas práticas, palestras ou experiências maker.</p>
+              </div>
+              <a href="mailto:contato@riomakerspace.com.br?subject=Levar%20RMS%20para%20minha%20escola" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:border-rms-verde hover:text-light-primary transition-colors duration-state-change">
+                Levar para minha escola
+              </a>
+            </div>
+
+            <div class="flex flex-col justify-between items-start gap-5">
+              <div class="flex flex-col gap-2">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">handshake</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Apoio e cocriação</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Quero apoiar, cocriar projetos ou conectar o RMS a uma nova iniciativa.</p>
+              </div>
+              <a href="mailto:contato@riomakerspace.com.br?subject=Parceria%20com%20o%20RMS" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg hover:border-rms-verde hover:text-light-primary transition-colors duration-state-change">
+                Quero construir parceria
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Grafite Pantone 426 C + Logo Negativo) -->
+    <footer class="bg-rms-grafite text-light-surface py-12 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="flex flex-col gap-3">
+          <!-- Imagotipo RMS Negativo (Branco sobre fundo escuro) -->
+          <svg width="136" height="36" viewBox="0 0 136 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RMS — Rio Maker Space">
+            <rect x="0" y="0" width="36" height="36" rx="4" fill="#FFFFFF"></rect>
+            <rect x="4" y="4" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="7.5" cy="7.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="13" y="4" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="16.5" cy="7.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="4" y="13" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="7.5" cy="16.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="25" y="16" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="28.5" cy="19.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="16" y="25" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="19.5" cy="28.5" r="1.8" fill="#FFFFFF"></circle>
+            <rect x="25" y="25" width="7" height="7" rx="1.5" fill="#25282A"></rect>
+            <circle cx="28.5" cy="28.5" r="1.8" fill="#FFFFFF"></circle>
+            <text x="44" y="27" fill="#FFFFFF" font-family="Orbitron, sans-serif" font-weight="700" font-size="25" letter-spacing="1">RMS</text>
+          </svg>
+          <p class="font-body text-body-sm text-light-surface-container">
+            Onde curiosidade vira criação.
+          </p>
+        </div>
+
+        <div class="flex flex-col md:items-end gap-2">
+          <div class="flex flex-wrap items-center gap-6 font-label text-label-lg text-light-surface">
+            <a href="mailto:contato@riomakerspace.com.br" class="hover:text-primary-container transition-colors duration-state-change">contato@riomakerspace.com.br</a>
+            <a href="#inicio" class="hover:text-primary-container transition-colors duration-state-change">Instagram</a>
+            <a href="#inicio" class="hover:text-primary-container transition-colors duration-state-change">LinkedIn</a>
+            <a href="#inicio" class="hover:text-primary-container transition-colors duration-state-change">GitHub</a>
+          </div>
+          <p class="font-body text-body-sm text-light-outline-variant">
+            © 2015 – 2027 Rio Maker Space</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>
