@@ -1,0 +1,47 @@
+{% set member_name = member?.name | default(value="") | trim %}
+{% set member_role = member?.role | default(value="") | trim %}
+{% set member_photo = member?.photo | default(value="") | trim %}
+{% set member_bio = member?.bio | default(value="") | trim %}
+{% set cloudinary_base = "https://res.cloudinary.com/p9uceq87/image/upload/" %}
+{% set profiles = [["linkedin", "LinkedIn"], ["github", "GitHub"], ["instagram", "Instagram"], ["website", "Site"]] %}
+{% set links = [] %}
+{% for profile in profiles %}
+  {% set url = member[profile[0]] | default(value="") | trim %}
+  {% if url %}
+    {% set_global links = [...links, [url, profile[1]]] %}
+  {% endif %}
+{% endfor %}
+
+<li class="l--stack -g:15 -p:25 -bd -bdrs:40 -ovw:anywhere">
+  <div class="l--flex -ai:start -g:15">
+    <div class="{% if member_photo %}l--frame{% else %}l--center{% endif %} -w -ar:1/1 -fxsh:0 -bgc:base-2 -bdrs:30" style="--w: var(--s50)">
+      {% if member_photo %}
+        {% if member_photo is starting_with(pat=cloudinary_base) %}
+        {% set photo_1x = member_photo | replace(from=cloudinary_base, to=cloudinary_base ~ "c_fill,g_face,w_160,h_160/f_auto/q_auto/") %}
+        {% set photo_2x = member_photo | replace(from=cloudinary_base, to=cloudinary_base ~ "c_fill,g_face,w_320,h_320/f_auto/q_auto/") %}
+        <img src="{{ photo_1x }}" srcset="{{ photo_1x }} 1x, {{ photo_2x }} 2x" alt="" width="160" height="160" loading="lazy" decoding="async" />
+        {% else %}
+        <img src="{{ member_photo }}" alt="" loading="lazy" decoding="async" />
+        {% endif %}
+      {% else %}
+      {% set names = member_name | split(pat=" ") %}
+      {% set first_initial = names | first | truncate(length=1, end="") | upper %}
+      {% set last_initial = names | last | truncate(length=1, end="") | upper if names | length > 1 else "" %}
+      <span class="-ff:accent -fw:600" aria-hidden="true">{{ first_initial }}{{ last_initial }}</span>
+      {% endif %}
+    </div>
+
+    <div class="l--stack -g:5">
+      <h3 class="-ff:accent -fz:m -fw:600">{{ member_name }}</h3>
+      {% if member_role %}<p class="-fz:s">{{ member_role }}</p>{% endif %}
+    </div>
+  </div>
+  {% if member_bio %}<p>{{ member_bio }}</p>{% endif %}
+  {% if links %}
+  <div class="l--cluster -g:15 -fz:s">
+    {% for link in links %}
+    <a class="-hov:underline" href="{{ link[0] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link[1] }} de {{ member_name }}">{{ link[1] }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</li>

@@ -8,7 +8,7 @@ references, decisions made during implementation, and where to resume.
 
 - Use Zola 0.23.6 or later and Tera. Content lives in `content/`, templates in
   `templates/`, and shared configuration in `zola.toml`.
-- The Home, Projects and Events listings, and Quem somos use `templates/base.html` and
+- The Home, Projects and Events (listings and details), and About pages use `templates/base.html` and
   Lism CSS 1.1.0 pinned to jsDelivr. Legacy routes use `templates/index.html` and
   Tailwind v4. Keep Tailwind out of Lism pages.
 - For a migrated page, extend `base.html` and fill the `content` block. It supplies
@@ -17,6 +17,8 @@ references, decisions made during implementation, and where to resume.
   Set an optional `extra.stylesheet` on the page or section with a path relative
   to `static/` when the page needs extra styles. Projects and Events share
   `css/catalog.css` and `partials/rms/catalog_card.html`.
+- Project and event details extend `templates/detail.html`. The shared prose
+  and table-of-contents styles in `site.css` also serve institutional pages.
 - Keep reusable site markup under `templates/partials/rms/`. Content-authored
   Tera components live in `templates/_components/`, including `columns`,
   `foto_responsiva`, and `gallery`. Preserve these when migrating detail templates.
@@ -66,6 +68,9 @@ references, decisions made during implementation, and where to resume.
   `content/pages/_index.md` sets the legacy default, so pages opt into
   `institutional.html` individually. Use `page.toc` and Zola heading IDs for
   the new sumário.
+- Team group headings and descriptions live in `content/pages/equipe.md`.
+  Match each group ID to its key in `content/data/team.toml`. Empty groups
+  are omitted and the CMS continues to manage the member profiles.
 - Projects and Events are sections with one Markdown file per item. Projects
   sort by `weight`, Events by `date`. Events shows ten items per page.
   Preserve front matter, draft behavior, and existing routes when changing

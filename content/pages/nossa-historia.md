@@ -1,6 +1,7 @@
 +++
 title = "Nossa história"
 path = "sobre/nossa-historia"
+template = "institutional.html"
 [extra]
 side_toc = true
 +++

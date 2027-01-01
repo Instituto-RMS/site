@@ -1,6 +1,7 @@
 +++
 title = "Missão e valores"
 path = "sobre/missao-valores"
+template = "institutional.html"
 [extra]
 side_toc = true
 +++

@@ -8,16 +8,17 @@ usam o tema claro do Stitch. As demais ainda carregam o Kita com Tailwind.
 
 | Rota | Estado | Entrada e template |
 | --- | --- | --- |
-| `/` | Migrada na árvore de trabalho | `content/_index.md`, `templates/home.html` |
+| `/` | Migrada desde o commit `babd5c4` | `content/_index.md`, `templates/home.html` |
 | `/projects/` | Migrada desde o commit `9bf9d12` | `content/projects/_index.md`, `templates/projects.html` |
-| `/about/` | Migrada na árvore de trabalho | `content/pages/about.md`, `templates/institutional.html` |
-| `/events/` | Migrada na árvore de trabalho | `content/events/_index.md`, `templates/events.html` |
-| Detalhes, Equipe, História, Missão, taxonomias e 404 | Legado | Templates que estendem `templates/index.html` |
+| `/about/` | Migrada desde o commit `babd5c4` | `content/pages/about.md`, `templates/institutional.html` |
+| `/events/` | Migrada desde o commit `babd5c4` | `content/events/_index.md`, `templates/events.html` |
+| `/projects/<slug>/` e `/events/<slug>/` | Migradas na árvore de trabalho | `templates/project.html` e `templates/event.html` estendem `templates/detail.html` |
+| `/sobre/nossa-historia/` e `/sobre/missao-valores/` | Migradas na árvore de trabalho | `content/pages/`, `templates/institutional.html` |
+| `/sobre/equipe/` | Migrada na árvore de trabalho | `content/pages/equipe.md`, `templates/team.html`, `content/data/team.toml` |
+| Taxonomias e 404 | Legado | Templates que estendem `templates/index.html` |
 
-Na preparação para compactar, Home, Quem somos e os ajustes compartilhados de
-navegação e chamadas ainda estavam sem commit. Confira `git status` e `git diff`
-antes de retomar. O commit `a37365f` guarda os primeiros arquivos de referência e
-`9bf9d12` guarda o catálogo. Use este guia e o [AGENTS.md](../../AGENTS.md) como
+Confira `git status` e `git diff` antes de retomar. O commit `a37365f` guarda os
+primeiros arquivos de referência. Use este guia e o [AGENTS.md](../../AGENTS.md) como
 referência. `.agents/` e `.lism/` contêm skills e anotações locais, e o guia
 independe desses diretórios ou de arquivos em `/tmp`.
 
@@ -55,8 +56,8 @@ npx @google/stitch batch-get file \
   `details` e a rota atual recebe `aria-current="page"`.
 - `static/css/theme.css` guarda tokens de marca, medidas e tipografia.
   `blocks.css` define blocos reutilizáveis como `b--btn`, e `site.css` cuida
-  de regiões compartilhadas. `catalog.css` atende Projetos e Eventos. `pages/home.css`
-  e `pages/institutional.css` guardam as exceções de cada página.
+  de regiões compartilhadas, incluindo o texto e o sumário das páginas de leitura.
+  `catalog.css` atende Projetos e Eventos. `pages/home.css` guarda as exceções da Home.
 - Preferir primitiva e Property Class à declaração própria, e token existente a
   valor ad hoc. Reservar `c--` para seletores com função. Manter o arranjo e os
   blocos principais do Stitch, mesmo quando for possível simplificar a composição
@@ -76,8 +77,6 @@ npx @google/stitch batch-get file \
   o título no nome acessível.
 - O convite “Tem uma ideia para construir junto?” mantém o link de e-mail
   “Propor um projeto”. A âncora antiga `#propor` foi removida a pedido do usuário.
-- O detalhe de projeto ainda é legado e lê `extra.links`. O Notion e o Sveltia
-  fornecem `extra.external_link`. Conferir os dois formatos ao migrar o detalhe.
 
 ### Eventos
 
@@ -89,6 +88,23 @@ npx @google/stitch batch-get file \
   página. Os links de navegação aparecem quando há mais de uma página. Cada
   cartão leva ao detalhe do evento. Registros com a sentinela `2099-12-31`
   mostram o texto editorial ou “Data a marcar”.
+
+### Detalhes de projetos e eventos
+
+- `detail.html` concentra o cabeçalho, as tags, a leitura do Markdown e o
+  sumário. Reaproveita o layout de leitura de Quem somos, com sumário acima do
+  texto em contêineres estreitos e ao lado a partir de 800 px.
+- Eventos exibem data e local. O detalhe e a listagem compartilham a formatação
+  de data, inclusive para registros sem data definida. Nas galerias, as fotos
+  lado a lado têm colunas iguais e recorte quadrado com `l--frame`. A composição
+  empilha quando falta espaço, seguindo o limite nativo de `l--switchColumns`.
+  As fotos de largura inteira mantêm o enquadramento original.
+- Projetos usam `extra.links` quando preenchido e recorrem a
+  `extra.external_link` nos itens do CMS. Eventos priorizam `extra.cta_url`
+  e recorrem a `extra.external_link`, usando `extra.cta_label` quando definido.
+  Os endereços antigos de BEC, UIARA e Arduino Day 2025 retornam 404 e foram
+  limpos no Markdown. Se ainda estiverem cadastrados no Notion, o próximo sync
+  pode reintroduzi-los.
 
 ### Home
 
@@ -117,28 +133,24 @@ métricas `content/data/stats.toml` permanece para consulta. A tela preserva a
 foto da abertura do Stitch, mesmo que ela apareça escura ou ausente em algumas
 capturas da referência. O contato de cocriação usa “Conversar com o RMS”.
 
-### Quem somos
+### Sobre
 
-- Usa `institutional.html` com “Sobre” como H1 e o conteúdo de
-  `content/pages/about.md`. Os IDs dos títulos vêm do Zola. O sumário usa
-  `page.toc` e é ativado por `page.extra.side_toc`.
+- Quem somos, Nossa história e Missão e valores usam `institutional.html`.
+  Quem somos apresenta o RMS e aponta para as páginas específicas. Nossa
+  história e Missão e valores ativam o sumário com `page.extra.side_toc`.
+  Os IDs dos títulos vêm do Zola.
 - O sumário aparece antes do texto em larguras estreitas. A partir de 800 px
   de largura interna do contêiner, ocupa a coluna lateral e fica fixo durante
   a rolagem. Os links de âncora têm espaço acima para o cabeçalho.
-- História, Missão e Equipe continuam com rotas próprias no submenu. Para
-  migrar História e Missão, avaliar o opt-in individual para
-  `institutional.html`. Equipe usa template e fonte de dados próprios.
+- Equipe usa `team.html` e a mesma grade responsiva dos catálogos.
+  Títulos e descrições dos grupos ficam em `content/pages/equipe.md`, e os
+  perfis continuam no arquivo `content/data/team.toml` do Sveltia.
+  O template omite grupos vazios e mostra iniciais quando falta foto.
 
 ## Próxima rota e pontos em aberto
 
-1. **Detalhes de eventos e projetos**. Preservar Markdown, componentes, datas,
-   locais e informações editoriais. O detalhe de eventos lê `extra.cta_url`
-   e `extra.cta_label`; o CMS oferece `extra.external_link`. O sync representa
-   data a marcar com `extra.date_text` e a data sentinela `2099-12-31`.
-   Validar os destinos de CTA já salvos ao migrar os detalhes.
-2. **Demais páginas**. Migrar Equipe, História, Missão, taxonomias e 404. Remover
-   o caminho de build do Tailwind apenas depois de verificar que nenhuma rota
-   depende dele.
+Migrar taxonomias e 404. Remover o caminho de build do Tailwind após verificar
+que todas as rotas foram migradas.
 
 ## Validação
 
