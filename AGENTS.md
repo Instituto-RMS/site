@@ -89,7 +89,7 @@ references, decisions made during implementation, and where to resume.
   Use the user's existing Zola server with Browse MCP for visual checks when
   available. Ask the user to run `zola serve` if needed. Agents do not start it.
 - Verify narrow and wide layouts, keyboard access, key destinations, and any
-  applicable state such as an empty list or no upcoming events. Check the pinned
+  applicable state such as an empty list. Check the pinned
   stylesheet's native classes and the browser's rendered layout.
 - For changes to legacy Tailwind styles, edit `static/app.css` and run
   `bun run build` before `zola build`. `static/main.css` is tracked generated CSS.

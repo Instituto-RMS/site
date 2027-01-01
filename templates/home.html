@@ -2,17 +2,6 @@
 {% block content %}
 {% set home = config.extra.home %}
 {% set partners = load_data(path="content/data/partners.toml", format="toml") %}
-{% set events = get_section(path="events/_index.md") %}
-{% set today = now() | date(format="%Y-%m-%d", timezone="America/Sao_Paulo") %}
-{% set_global upcoming = [] %}
-{% for event in events.pages | reverse %}
-  {% if event.date and upcoming | length < 3 %}
-    {% set event_day = event.date | date(format="%Y-%m-%d") %}
-    {% if event_day != "2099-12-31" and event_day >= today %}
-      {% set_global upcoming = [...upcoming, event] %}
-    {% endif %}
-  {% endif %}
-{% endfor %}
 
 <section class="c--homeHero c--homePhotoBand l--grid -ai:center -pos:relative -bgc:text -c:base -py:50" aria-labelledby="home-title">
   <img class="is--layer" src="{{ get_url(path=home.hero_image) }}" width="1280" height="523" alt="" fetchpriority="high" />
@@ -83,20 +72,6 @@
       </div>
     </article>
     {% endfor %}
-    {% if upcoming %}
-    <section class="l--stack -g:15" aria-labelledby="proximos-encontros">
-      <h3 id="proximos-encontros">Próximos encontros</h3>
-      <ul class="l--autoColumns -g:15" style="--autoMode: auto-fit" role="list">
-        {% for event in upcoming %}
-        <li class="l--stack -g:5 -p:20 -bgc:base -bd -bdrs:30">
-          <time datetime="{{ event.date | date(format='%Y-%m-%d') }}">{{ event.extra.date_text | default(value=event.date | date(format="%d/%m/%Y")) }}</time>
-          <a class="-hov:underline -fw:600" href="{{ event.permalink }}">{{ event.title }}</a>
-          {% if event.extra.location %}<p>{{ event.extra.location }}</p>{% endif %}
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
   </div>
 </section>
 

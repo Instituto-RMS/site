@@ -126,12 +126,10 @@ pelo Zola. Esse recorte deixa as fotos alinhadas e encurta as linhas de atividad
 As imagens derivadas aparecem no build e os arquivos de origem ficam em
 `static/images/`.
 
-A Home consulta a seção Eventos e mostra os três próximos encontros por ordem
-cronológica, quando existirem, usando o dia atual em São Paulo e excluindo a
-sentinela `2099-12-31` dos eventos com data a marcar. O arquivo de
-métricas `content/data/stats.toml` permanece para consulta. A tela preserva a
-foto da abertura do Stitch, mesmo que ela apareça escura ou ausente em algumas
-capturas da referência. O contato de cocriação usa “Conversar com o RMS”.
+A Home apresenta Eventos com um link para `/events/`. O arquivo de métricas
+`content/data/stats.toml` permanece para consulta. A tela preserva a foto da
+abertura do Stitch, mesmo que ela apareça escura ou ausente em algumas capturas
+da referência. O contato de cocriação usa “Conversar com o RMS”.
 
 ### Sobre
 
