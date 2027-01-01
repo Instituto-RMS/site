@@ -20,7 +20,7 @@ external_link = ""
 +++
 
 
-# Sobre o evento
+## Sobre o evento
 O **Arduino Day 2026: O Futuro é Feito Aqui!** ocupou o Maravalley por um dia inteiro e transformou o espaço em um ponto de encontro para quem gosta de criar, experimentar e aprender tecnologia na prática.
 A programação foi pensada para diferentes níveis de curiosidade. Teve palestras para situar o tema, oficinas para colocar a mão na massa, competições para testar limites e exposições para ver de perto o que a comunidade vem construindo. Foi um dia feito por muita gente, e para muita gente.
 ## O evento em números

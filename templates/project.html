@@ -1,43 +1,18 @@
-{% extends "index.html" %}
-{% block main %}
-<article>
-  <header class="relative left-1/2 -mt-24 mb-10 w-screen -translate-x-1/2 bg-brand-black px-4 pt-32 pb-12 text-center sm:px-6 lg:-mt-32 lg:pt-40 lg:pb-16">
-    <div class="rule-brand absolute inset-x-0 top-0" aria-hidden="true"></div>
-    <div class="rule-brand absolute inset-x-0 bottom-0" aria-hidden="true"></div>
-    <p class="mb-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-pcb-sage">Projeto</p>
-    <h1 class="mx-auto my-0! max-w-4xl font-display text-3xl leading-display font-extrabold tracking-tight text-brand-white lg:text-5xl">{{ page.title }}</h1>
-    {% if page.extra.tags %}
-    <div class="mt-4 flex flex-wrap justify-center gap-2">
-      {% for tag in page.extra.tags %}
-      <span class="tag-chip-dark">#{{ tag }}</span>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </header>
+{% extends "detail.html" %}
+{% block detail_actions %}
+{% if page.extra.links %}
+<div class="l--cluster -g:15">
+  {% set site_url = get_url(path="") | trim_end(pat="/") %}
+  {% for link in page.extra.links %}
+  <a class="b--btn -bdrs:99 -px:30 {% if loop.first %}b--btn--primary -hov:-bgc{% else %}-hov:-c -hov:-bdc{% endif %}"
+     href="{{ link.url | replace(from='$BASE_URL', to=site_url) }}" target="_blank" rel="noopener">{{ link.name }}</a>
+  {% endfor %}
+</div>
+{% elif page.extra.external_link %}
+<a class="b--btn b--btn--primary -bdrs:99 -px:30 -hov:-bgc" href="{{ page.extra.external_link }}" target="_blank" rel="noopener">Mais sobre o projeto</a>
+{% endif %}
+{% endblock detail_actions %}
 
-  <!-- TOC inline below the project header -->
-  {% include "partials/toc.html" %}
-
-  <section>{{ page.content | safe }}</section>
-
-  {% if page.extra.links %}
-  <div class="not-prose mt-8 flex flex-wrap gap-3">
-    {% for link in page.extra.links %}
-    <a
-      class="{% if loop.first %}btn-primary{% else %}btn-outline{% endif %} inline-block px-5 py-3 text-sm"
-      href="{{ link.url | replace(from=`$BASE_URL`, to=get_url(path=``)) | safe }}"
-      rel="noopener"
-      target="_blank"
-      >{{ link.name }}</a
-    >
-    {% endfor %}
-  </div>
-  {% endif %}
-
-  <hr />
-
-  <p>
-    <a class="secondary-link" href="{{ get_url(path=`@/projects/_index.md`) }}">← Ver todos os projetos</a>
-  </p>
-</article>
-{% endblock main %}
+{% block detail_back %}
+<a class="-hov:underline" href="{{ get_url(path='@/projects/_index.md') }}">← Ver todos os projetos</a>
+{% endblock detail_back %}

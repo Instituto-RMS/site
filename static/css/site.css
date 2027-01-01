@@ -50,4 +50,52 @@
     .c--siteHeader .c--siteBrand { width: var(--s40); overflow: hidden; }
     .c--siteHeader svg { max-width: none; }
   }
+
+  .c--prose {
+    max-inline-size: var(--sz--s);
+    margin-inline: auto;
+    --link-td: underline;
+  }
+
+  .c--prose h2,
+  .c--prose h3 {
+    font: var(--title);
+  }
+
+  .c--prose h3 {
+    font-size: var(--fz--m);
+  }
+
+  .c--prose .zola-anchor {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .c--prose li + li {
+    margin-block-start: var(--s10);
+  }
+
+  .c--pageToc {
+    font: var(--body-sm);
+    --link-c: var(--text);
+  }
+
+  @container (width >= 800px) {
+    .l--grid:has(> .c--pageToc) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .c--pageToc {
+      position: sticky;
+      inset-block-start: calc(var(--header-height) + var(--s30));
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      max-block-size: calc(100dvh - var(--header-height) - 2 * var(--s30));
+    }
+
+    .c--pageToc + .c--prose {
+      grid-row: 1;
+    }
+  }
 }

@@ -11,7 +11,7 @@
 </details>
 {% else %}
 {% set path = item.url | replace(from='$BASE_URL', to='') %}
-<a href="{{ get_url(path=path) }}"{% if current_path == path ~ '/' %} aria-current="page"{% elif paginator and section.path == path ~ '/' %} aria-current="location"{% endif %}>{{ item.name }}</a>
+<a href="{{ get_url(path=path) }}"{% if current_path == path ~ '/' %} aria-current="page"{% elif current_path | default(value='') is starting_with(pat=path ~ '/') %} aria-current="location"{% endif %}>{{ item.name }}</a>
 {% endif %}
 {% endfor %}
 {% include "injects/header_nav.html" %}

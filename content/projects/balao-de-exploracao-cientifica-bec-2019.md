@@ -14,7 +14,7 @@ tags = [
 ]
 partners = "CBPF"
 highlight = true
-external_link = "https://www.riomakerspace.com.br/projetos/balão-de-exploração-científica-bec"
+external_link = ""
 start_date = ""
 +++
 

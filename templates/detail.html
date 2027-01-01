@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <header class="is--wrapper -contentSize:s -py:50 -bd-b">
+    <div class="has--gutter l--stack -g:15 -ta:center">
+      <h1 class="-ovw:anywhere">{{ page.title }}</h1>
+      {% block detail_meta %}{% endblock detail_meta %}
+      {% if page.extra.tags %}
+      <ul class="l--cluster -g:10 -jc:center" role="list" aria-label="Temas">
+        {% for tag in page.extra.tags %}
+        <li class="-bgc:base-2 -bd -bdrs:99 -px:15 -py:5 -fz:s -ovw:anywhere">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="is--wrapper -contentSize:m -py:50">
+    <div class="has--gutter is--container">
+      <div class="l--grid -g:35">
+        {% if page.toc %}
+        {% include "partials/rms/toc.html" %}
+        {% endif %}
+        <div class="c--prose l--stack -g:35 -ovw:anywhere">
+          {% if page.content %}
+          <div class="l--flow">{{ page.content | safe }}</div>
+          {% endif %}
+          <footer class="l--stack -g:25 -ai:start -bd-t -pt:25">
+            {% block detail_actions %}{% endblock detail_actions %}
+            {% block detail_back %}{% endblock detail_back %}
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+{% endblock content %}

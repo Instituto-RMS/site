@@ -11,7 +11,7 @@ location = "Porto Maravalley — Av. Prof. Pereira Reis, 76, Santo Cristo, Rio d
 audience = ""
 partners = ""
 highlight = false
-external_link = "https://www.riomakerspace.com.br/eventos/arduino-day"
+external_link = ""
 +++
 
 ## Sobre o evento

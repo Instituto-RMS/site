@@ -1,47 +1,19 @@
-{% extends "index.html" %}
-{% block main %}
-<article>
-  <header class="relative left-1/2 -mt-24 mb-10 w-screen -translate-x-1/2 bg-brand-black px-4 pt-32 pb-12 text-center sm:px-6 lg:-mt-32 lg:pt-40 lg:pb-16">
-    <div class="rule-brand absolute inset-x-0 top-0" aria-hidden="true"></div>
-    <div class="rule-brand absolute inset-x-0 bottom-0" aria-hidden="true"></div>
-    <p class="mb-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-pcb-sage">Evento</p>
-    <h1 class="mx-auto my-0! max-w-4xl font-display text-3xl leading-display font-extrabold tracking-tight text-brand-white lg:text-5xl">{{ page.title }}</h1>
-    <div class="mt-3 font-mono text-xs font-semibold uppercase tracking-widest text-concrete/70">
-      <time>
-        {% if page.extra.date_text %}
-          {{ page.extra.date_text }}
-        {% else %}
-          {{ page.date | date(format="%d/%m/%Y") }}
-        {% endif %}
-      </time>
-      {% if page.extra.location %}
-      <span class="mx-2">·</span>
-      <span>{{ page.extra.location }}</span>
-      {% endif %}
-    </div>
-  </header>
+{% extends "detail.html" %}
+{% block detail_meta %}
+<p>
+  {% set dated_event = page %}
+  {% include "partials/rms/event_date.html" %}
+  {% if page.extra.location %}<br />{{ page.extra.location }}{% endif %}
+</p>
+{% endblock detail_meta %}
 
-  <!-- TOC inline below the event header -->
-  {% include "partials/toc.html" %}
+{% block detail_actions %}
+{% set event_link = page.extra.cta_url or page.extra.external_link %}
+{% if event_link %}
+<a class="b--btn b--btn--primary -bdrs:99 -px:30 -hov:-bgc" href="{{ event_link }}" target="_blank" rel="noopener">{{ page.extra.cta_label or "Saiba mais" }}</a>
+{% endif %}
+{% endblock detail_actions %}
 
-  <section>{{ page.content | safe }}</section>
-
-  {% if page.extra.cta_url %}
-  <div class="not-prose mt-8">
-    <a
-      class="btn-primary inline-block px-5 py-3 text-sm"
-      href="{{ page.extra.cta_url }}"
-      rel="noopener"
-      target="_blank"
-      >{{ page.extra.cta_label | default(value="Saiba mais") }}</a
-    >
-  </div>
-  {% endif %}
-
-  <hr />
-
-  <p>
-    <a class="secondary-link" href="{{ get_url(path=`@/events/_index.md`) }}">← Ver todos os eventos</a>
-  </p>
-</article>
-{% endblock main %}
+{% block detail_back %}
+<a class="-hov:underline" href="{{ get_url(path='@/events/_index.md') }}">← Ver todos os eventos</a>
+{% endblock detail_back %}

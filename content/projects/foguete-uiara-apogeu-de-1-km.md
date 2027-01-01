@@ -14,7 +14,7 @@ tags = [
 ]
 partners = "CBPF (LITMEC), UFRJ (Minerva Rockets)"
 highlight = true
-external_link = "https://www.riomakerspace.com.br/projetos/foguete-uiara-1-km"
+external_link = ""
 start_date = ""
 +++
 

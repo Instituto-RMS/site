@@ -1,11 +1,8 @@
 <article class="c--catalogCard -ov:hidden -bdrs:40 -bd -hov:-bdc l--stack -jc:between">
   <div class="l--stack -g:10 -p:30">
     {% if show_event_date %}
-      {% if catalog_item.date and catalog_item.date | date(format="%Y-%m-%d") != "2099-12-31" %}
-      <time datetime="{{ catalog_item.date | date(format='%Y-%m-%d') }}">{{ catalog_item.extra.date_text | default(value=catalog_item.date | date(format="%d/%m/%Y")) }}</time>
-      {% else %}
-      <p>{{ catalog_item.extra.date_text | default(value="Data a marcar") }}</p>
-      {% endif %}
+      {% set dated_event = catalog_item %}
+      {% include "partials/rms/event_date.html" %}
     {% endif %}
     <h2>{{ catalog_item.title }}</h2>
     {% if catalog_item.description %}
